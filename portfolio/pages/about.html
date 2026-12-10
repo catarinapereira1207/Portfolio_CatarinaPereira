@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sobre mim — Catarina Pereira Fotografia</title>
+    <meta name="description" content="Catarina Pereira, fotógrafa e designer multimédia." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body class="">
+    <a class="skip" href="#main">Saltar para o conteúdo</a>
+    <!-- CABEÇALHO (topo): logótipo + menu. Igual em todas as páginas -->
+    <header class="site-header">
+      <!-- LOGÓTIPO: usa o ficheiro assets/images/logo.png. Para trocar, substitui esse ficheiro (mesmo nome) -->
+      <a class="logo" href="../index.html" aria-label="Catarina Pereira Fotografia — início"
+        ><img
+          src="../assets/images/logo.png"
+          alt="Catarina Pereira Fotografia"
+          width="210"
+          height="76"
+      /></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../pages/portfolio.html">Portefólio</a></li>
+          <li><a href="../pages/about.html" aria-current="page">Sobre mim</a></li>
+          <li><a href="../pages/ar.html">Realidade Aumentada</a></li>
+          <li><a href="../pages/contact.html">Contactos</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- CONTEÚDO DA PÁGINA -->
+    <main id="main">
+      <section class="wrap about">
+        <figure class="ph portrait">
+          <img src="../imagens/sobremim.jpg" alt="Retrato da Catarina Pereira">
+        </figure>
+        <div>
+          <h1 class="reveal">Catarina Pereira</h1>
+          <p class="lead reveal">
+            Sou a Catarina Pereira e vejo a fotografia como uma forma de olhar para o mundo com mais
+            atenção. Gosto de descobrir histórias nos detalhes, captar emoções espontâneas e guardar
+            momentos que, por vezes, passam despercebidos.
+          </p>
+          <p class="reveal">
+            Tenho um interesse especial pela fotografia documental e de rua, onde procuro a
+            autenticidade das pessoas e a essência de cada lugar.
+          </p>
+          <p class="reveal">
+            Acredito que cada fotografia tem algo para contar e que, muitas vezes, aquilo que não é
+            imediatamente visível é o que mais importa.
+          </p>
+          <h2 class="reveal">Percurso e formação</h2>
+          <!-- PERCURSO E FORMAÇÃO -->
+          <div class="path reveal">
+            <h3>Ensino secundário</h3>
+            <p>
+              Estudei na Escola Secundária José Estêvão, em Aveiro, onde tirei o curso profissional
+              de Técnico de Fotografia. Durante o curso fiz três estágios na área: o primeiro na
+              própria escola, onde aprendi a digitalizar e tratar negativos, e outros dois em
+              estúdios de fotografia — o Estúdio S e o Toze Santos Wedding Photography, onde pude
+              acompanhar o fotógrafo em casamentos.
+            </p>
+            <h3>Atualmente</h3>
+            <p>
+              Estudo na Universidade Politécnica de Portalegre, no CTeSP de Design de Multimédia e
+              Audiovisuais.
+            </p>
+            <h3>Projetos próprios</h3>
+            <p>
+              Vou fazendo trabalhos para mim própria: promoção de espaços de eventos, fotografia de
+              jogos de futebol aos sábados e sessões com amigos para aprimorar as técnicas.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <footer class="site-footer">
+      <a class="logo" href="../index.html"
+        ><img
+          src="../assets/images/logo.png"
+          alt="Catarina Pereira Fotografia"
+          width="210"
+          height="76"
+      /></a>
+      <ul class="contacts">
+        <li>
+          <a
+            href="https://www.instagram.com/catarinapereira_fotografia/"
+            rel="noopener"
+            aria-label="Instagram @catarinapereira_fotografia"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r=".6" /></svg
+            ><span>@catarinapereira_fotografia</span></a
+          >
+        </li>
+        <li>
+          <a href="tel:+351932089514"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+              /></svg
+            ><span>932 089 514</span></a
+          >
+        </li>
+        <li>
+          <a href="mailto:cat.photografia@gmail.com"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" /></svg
+            ><span>cat.photografia@gmail.com</span></a
+          >
+        </li>
+      </ul>
+    </footer>
+    <!-- JAVASCRIPT: menu, animações e abertura (js/main.js) -->
+    <script src="../js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+LOGÓTIPO
+Guarda aqui o teu logótipo com o nome: logo.png (fundo transparente, dourado).
+Já lá está um. Para trocar, substitui o ficheiro mantendo o nome.
+As tuas fotografias também vêm para esta pasta.

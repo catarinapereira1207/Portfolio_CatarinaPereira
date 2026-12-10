@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Início — Catarina Pereira Fotografia</title>
+    <meta
+      name="description"
+      content="Portefólio de fotografia documental e de rua de Catarina Pereira, com experiência de realidade aumentada."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body class="home">
+    <a class="skip" href="#main">Saltar para o conteúdo</a>
+
+    <!-- ABERTURA: vídeo do logótipo. Para trocar, substitui assets/videos/logo-intro.mp4 (mesmo nome, fundo #263747) -->
+    <div id="intro" role="presentation">
+      <video src="assets/videos/logo-intro.mp4" muted playsinline autoplay preload="auto"></video
+      ><button type="button" id="skip">Saltar</button>
+    </div>
+    <!-- CABEÇALHO (topo): logótipo + menu. Igual em todas as páginas -->
+    <header class="site-header">
+      <!-- LOGÓTIPO: usa o ficheiro assets/images/logo.png. Para trocar, substitui esse ficheiro (mesmo nome) -->
+      <a class="logo" href="index.html" aria-label="Catarina Pereira Fotografia — início"
+        ><img
+          src="assets/images/logo.png"
+          alt="Catarina Pereira Fotografia"
+          width="210"
+          height="76"
+      /></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="pages/portfolio.html">Portefólio</a></li>
+          <li><a href="pages/about.html">Sobre mim</a></li>
+          <li><a href="pages/ar.html">Realidade Aumentada</a></li>
+          <li><a href="pages/contact.html">Contactos</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- CONTEÚDO DA PÁGINA -->
+    <main id="main">
+      <!-- 1. FOTO PRINCIPAL + FRASE -->
+      <section class="hero">
+        <div class="hero-txt">
+          <h1>Para além<br />da imagem</h1>
+          <p>Olhar com atenção para o que muitas vezes não se vê.</p>
+          <a class="btn" href="pages/portfolio.html">Ver portefólio</a>
+        </div>
+        <figure class="ph hero-img">
+          <img src="imagens/pg inicial.jpg" alt="Fotografia principal">
+        </figure>
+      </section>
+      <!-- 2. INTRODUÇÃO -->
+      <section class="wrap intro reveal">
+        <p class="lead">
+          Sou a Catarina Pereira e vejo a fotografia como uma forma de olhar para o mundo com mais
+          atenção. Gosto de descobrir histórias nos detalhes e captar emoções espontâneas.
+        </p>
+        <a class="link" href="pages/about.html">Conhecer a Catarina</a>
+      </section>
+      <section class="wrap">
+        <h2 class="reveal">Projetos em destaque</h2>
+        <div class="grid">
+          <a class="card reveal" href="pages/projects/o-que-fica.html"
+            ><figure class="ph reveal wide" tabindex="0" data-lightbox>
+              <img src="imagens/capa o que fica.jpg" alt="Capa do projeto o que fica">
+            </figure>
+            <h3>O Que Fica</h3>
+            <p>Documental · Preto e branco · AR</p></a
+          ><a class="card reveal" href="pages/projects/ecos-do-silencio.html"
+            ><figure class="ph reveal" tabindex="0" data-lightbox>
+              <img src="imagens/capa ecos do silencio.jpg" alt="Capa do projeto ecos do silencio"> 
+            </figure>
+            <h3>Ecos do Silêncio</h3>
+            <p>Cemitério</p></a
+          ><a class="card reveal" href="pages/projects/vestigios-de-luz.html"
+            ><figure class="ph reveal" tabindex="0" data-lightbox>
+              <img src="imagens/capa vestigios de luz.jpg" alt="Capa do projeto vestigios de luz">
+            </figure>
+            <h3>Vestígios de Luz</h3>
+            <p>Roma</p></a
+          >
+        </div>
+      </section>
+      <!-- 4. REALIDADE AUMENTADA (faixa azul) -->
+      <section class="ar-band">
+        <div class="wrap">
+          <h2 class="reveal">Dentro do que não se vê</h2>
+          <p class="reveal">
+            Uma fotografia de «O Que Fica» ganha camadas e profundidade no ecrã do telemóvel, sem
+            instalar nenhuma aplicação.
+          </p>
+          <a class="btn light" href="pages/ar.html">Experimentar em AR</a>
+        </div>
+      </section>
+    </main>
+    <!-- RODAPÉ (fundo): logótipo + contactos e redes sociais. Altera aqui o email, telefone e Instagram -->
+    <footer class="site-footer">
+      <a class="logo" href="index.html"
+        ><img
+          src="assets/images/logo.png"
+          alt="Catarina Pereira Fotografia"
+          width="210"
+          height="76"
+      /></a>
+      <ul class="contacts">
+        <li>
+          <a
+            href="https://www.instagram.com/catarinapereira_fotografia/"
+            rel="noopener"
+            aria-label="Instagram @catarinapereira_fotografia"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r=".6" /></svg
+            ><span>@catarinapereira_fotografia</span></a
+          >
+        </li>
+        <li>
+          <a href="tel:+351932089514"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+              /></svg
+            ><span>932 089 514</span></a
+          >
+        </li>
+        <li>
+          <a href="mailto:cat.photografia@gmail.com"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" /></svg
+            ><span>cat.photografia@gmail.com</span></a
+          >
+        </li>
+      </ul>
+    </footer>
+    <!-- JAVASCRIPT: menu, animações e abertura (js/main.js) -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

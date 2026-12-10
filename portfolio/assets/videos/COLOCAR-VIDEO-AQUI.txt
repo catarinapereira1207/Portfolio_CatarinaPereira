@@ -1,0 +1,4 @@
+VÍDEO DE ABERTURA
+Guarda aqui o vídeo do After Effects com o nome: logo-intro.mp4
+Exporta em MP4 (H.264) com fundo navy #263747 (os navegadores não leem .mov nem fundo transparente em todos os browsers).
+Já lá está um. Para trocar, substitui o ficheiro mantendo o nome.

@@ -1,0 +1,132 @@
+# Portefólio — Catarina Pereira Fotografia
+
+Site portefólio desenvolvido no âmbito da unidade curricular de **Produção Multimédia** (CTeSP Design Multimédia e Audiovisuais · Escola Superior de Tecnologia e Gestão · Universidade Politécnica de Portalegre · 2026/27).
+
+Integra **duas experiências de Realidade Aumentada com MindAR + A-Frame** ancoradas na mesma fotografia documental do projeto **«O Que Fica»** (Albergaria-a-Velha), mostrando que o mesmo trabalho vive no papel, no ecrã e na câmara.
+
+---
+
+## Estrutura de pastas
+
+```text
+portfolio/
+├── index.html                  # Página inicial (inclui fotografia-alvo e ligações AR)
+├── README.md                   # Documentação do projeto
+├── apresentacao/
+│   ├── index.html              # Apresentação interativa (4 partes · 10 min)
+│   └── guiao-apresentacao.md   # Guião de fala e preparação para perguntas
+├── ar-impresso/                # Experiência A (webcam do computador + alvo impresso)
+│   ├── index.html
+│   └── alvo/
+│       ├── alvo-impresso.jpg   # Imagem para imprimir / descarregar
+│       └── targets.mind        # Marcador compilado MindAR (2953×1969)
+├── ar-ecra/                    # Experiência B (câmara do telemóvel + alvo no ecrã)
+│   ├── index.html
+│   └── alvo/
+│       ├── alvo-ecra.jpg       # Imagem exibida no ecrã do portefólio
+│       └── targets.mind        # Marcador compilado MindAR (2953×1969)
+├── pages/
+│   ├── ar.html                 # Portal das duas experiências AR
+│   ├── portfolio.html          # Galeria filtrável por categoria
+│   ├── about.html              # Sobre mim e percurso
+│   ├── contact.html            # Formulário e mapa
+│   └── projects/               # Páginas de projeto (O Que Fica, Ecos do Silêncio, Vestígios de Luz)
+├── css/                        # style.css e responsive.css
+├── js/                         # main.js, portfolio.js e ar-common.js
+├── lib/                        # Notas sobre A-Frame 1.5.0 e MindAR 1.2.5
+├── media/                      # Pasta para os vídeos de demonstração (20 a 50 s)
+├── assets/                     # Logótipo, vídeo de abertura e targets.mind original
+└── imagens/                    # Fotografias do portefólio
+```
+
+---
+
+## A pergunta de cada experiência
+
+> **O que é que isto ganha por estar ancorado neste objeto, que não ganharia num vídeo?**
+
+### Experiência A — O Impresso à Webcam (`ar-impresso/`)
+Ao ancorar a experiência num postal ou fotografia impressa que o visitante segura nas mãos diante da webcam, a fotografia deixa de ser um ficheiro fechado dentro do monitor e passa a ser um **objeto físico que traz o portefólio para fora do ecrã**. O visitante aproxima, inclina e orienta o papel em tempo real, vendo as chamas, o fumo e as brasas reagirem ao ângulo do postal e podendo soprar rajadas de vento com um clique — algo que um vídeo passivo nunca reproduz porque não existe relação tátil nem espacial com o impresso.
+
+### Experiência B — O Telemóvel sobre o Ecrã (`ar-ecra/`)
+Na Experiência B, o objeto físico é o **próprio ecrã do computador** onde o portefólio funciona como montra limpa e silenciosa. Ao apontar o telemóvel para a fotografia no ecrã, o visitante revela **o que lá não cabe**: painéis editoriais de bastidores, profundidade espacial 3D em múltiplas camadas, partículas em suspensão e uma paisagem sonora imersiva. Em vez de poluir o design editorial do portefólio com texto e vídeo em cima da fotografia, o telemóvel atua como uma lente de leitura paralela.
+
+---
+
+## Decisões tomadas
+
+1. **Separação clara entre Experiência A e Experiência B**:
+   - **Experiência A (`ar-impresso/`)**: pensada para o computador com webcam e alvo impresso (inclui botão de impressão direta formatada por `@media print` e download de `.jpg` e `.mind`).
+   - **Experiência B (`ar-ecra/`)**: pensada para a câmara traseira do telemóvel apontada à fotografia do ecrã do portefólio (na página inicial `index.html`, no projeto `o-que-fica.html` ou na própria página `ar-ecra/`), com alternância interativa de camadas (*Todas as camadas*, *Bastidores e ficha*, *Atmosfera 3D*).
+2. **Alvo fotográfico único com alto contraste**:
+   - A fotografia P&B de *O Que Fica* (`2200×1467 px` na web; compilada em `targets.mind` a `2953×1969 px`) apresenta textura rica, linhas arquitetónicas definidas e contraste elevado, garantindo deteção rápida e estável tanto em papel como em ecrã.
+3. **Ecrã de entrada, tratamento de erros e três estados obrigatórios**:
+   - Ambas as páginas apresentam um ecrã de entrada antes de solicitar a câmara (`#ar-entry`), mensagens claras caso o acesso seja recusado ou falte HTTPS, uma alternativa imediata **«Ver sem câmara»** e feedback visual contínuo para os três estados: **À procura**, **Encontrado** e **Perdido**.
+4. **Carregamento tardio das bibliotecas WebAR e áudio 100% Web Audio API**:
+   - `A-Frame 1.5.0` e `MindAR 1.2.5` só são carregados quando o visitante inicia a experiência, mantendo as restantes páginas do portefólio leves.
+   - Os sons (vento, fogo a crepitar e ambiente contemplativo) são sintetizados em tempo real via Web Audio API, eliminando ficheiros áudio pesados e garantindo sincronização instantânea com os eventos `targetFound` e `targetLost`.
+5. **Correções técnicas aplicadas ao código original**:
+   - Removida a pré-abertura duplicada de `getUserMedia` (que causava conflitos de bloqueio de câmara no Windows/Android e forçava a câmara frontal no telemóvel).
+   - Substituída a UI fixa global do MindAR (`uiLoading: no; uiScanning: no`) por um HUD interno dentro do palco `.stage`, evitando bloqueios de botões e garantindo transparência WebGL com sobreposição correta de `video` e `canvas`.
+   - Adicionada limpeza completa do sistema MindAR (`mindar-image-system.stop()`) ao reiniciar a experiência.
+
+---
+
+## Medições de desempenho
+
+### Peso real dos ficheiros no disco
+
+| Ficheiro / Página | Peso |
+|---|---|
+| `index.html` | 6,6 KB |
+| `pages/ar.html` | 6,2 KB |
+| `ar-impresso/index.html` | 17,6 KB |
+| `ar-ecra/index.html` | 19,4 KB |
+| `css/style.css` + `css/responsive.css` | 16,3 KB |
+| `js/main.js` + `js/ar-common.js` | 19,4 KB |
+| `imagens/pg inicial.jpg` / `alvo-impresso.jpg` / `alvo-ecra.jpg` | 525,3 KB |
+| `ar-impresso/alvo/targets.mind` | 1 121,3 KB (1,10 MB) |
+| `assets/images/logo.png` | 367,3 KB |
+| `assets/videos/logo-intro.mp4` | 35,9 KB |
+
+### Medições em execução (preencher após testar no computador e no telemóvel)
+
+> Nota: ambas as páginas AR mostram automaticamente no canto superior direito do palco o valor medido de **1.º fotograma (ms)** e **FPS** em tempo real.
+
+| Experiência | Dispositivo / Navegador | Tempo até ao 1.º fotograma | FPS médio | Estado |
+|---|---|---|---|---|
+| Experiência A (Webcam) | *(ex.: Portátil Windows · Chrome)* | `___ ms` | `___ fps` | *(a registar)* |
+| Experiência B (Telemóvel) | *(ex.: Telemóvel · Chrome/Safari)* | `___ ms` | `___ fps` | *(a registar)* |
+
+---
+
+## Testes realizados (preencher com os dispositivos finais)
+
+- **Computador / Webcam:** *(ex.: Marca/modelo, sistema operativo, navegador e câmara usada)*
+- **Telemóvel:** *(ex.: Marca/modelo, iOS/Android, navegador e condições de luz)*
+
+---
+
+## Créditos de bibliotecas e media
+
+- **A-Frame 1.5.0** — Framework WebXR / 3D para HTML ([aframe.io](https://aframe.io)) — Licença MIT
+- **MindAR 1.2.5** (`mindar-image-aframe`) — Biblioteca de Image Tracking WebAR ([hiukim.github.io/mind-ar-js-doc](https://hiukim.github.io/mind-ar-js-doc/)) — Licença MIT
+- **Tipografias Google Fonts** — *Inria Serif* e *Inter*
+- **Fotografias, logótipo e vídeo de abertura** — Autoria própria de Catarina Pereira
+- **Áudio nas experiências AR** — Síntese procedural original via Web Audio API (sem bancos de som externos)
+
+---
+
+## Como testar localmente no VS Code e publicar com GitHub Desktop
+
+### 1. Testar no VS Code
+1. Abre a pasta `portfolio` no **Visual Studio Code**.
+2. Instala a extensão **Live Server** (Ritwick Dey) e clica em **Go Live** no canto inferior direito.
+3. Abre `http://127.0.0.1:5500/` no navegador (em `localhost`, a webcam funciona sem erro de HTTPS).
+
+### 2. Publicar em HTTPS no GitHub Pages (via GitHub Desktop)
+1. No **GitHub Desktop**, vai a **File → Add local repository...** e escolhe esta pasta `portfolio` (ou copia todo o conteúdo desta pasta para dentro da pasta do repositório criado no GitHub Desktop).
+2. Faz **Commit** das alterações e clica em **Publish repository** (ou **Push origin**) para enviar para o GitHub.
+3. No site do GitHub, abre o repositório → **Settings → Pages**.
+4. Em **Source**, seleciona **Deploy from a branch**, escolhe o branch `main` e a pasta `/ (root)`, e clica em **Save**.
+5. Passados 1–2 minutos, o GitHub disponibiliza o link `https://<teu-utilizador>.github.io/<repositorio>/` pronto para testar a **Experiência B no telemóvel**.

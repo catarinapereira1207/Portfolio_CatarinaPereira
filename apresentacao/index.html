@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Apresentação Final — Catarina Pereira Fotografia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #263747;
+        --navy2: #526a7d;
+        --grey: #a7b0b8;
+        --beige: #f3f0e8;
+        --white: #ffffff;
+        --black: #17191b;
+        --serif: "Inria Serif", Georgia, serif;
+        --sans: Inter, system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        background: var(--black);
+        color: var(--black);
+        font-family: var(--sans);
+        overflow: hidden;
+      }
+      .deck {
+        height: 100vh;
+        width: 100vw;
+        display: grid;
+        grid-template-rows: 1fr auto;
+      }
+      .slides {
+        position: relative;
+        overflow: hidden;
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: clamp(1.5rem, 4vw, 4rem);
+        background: var(--beige);
+        color: var(--black);
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        overflow-y: auto;
+      }
+      .slide.active {
+        display: flex;
+      }
+      .slide.dark {
+        background: var(--navy);
+        color: var(--beige);
+      }
+      .slide.dark h1,
+      .slide.dark h2,
+      .slide.dark h3 {
+        color: var(--beige);
+      }
+      .slide.dark .tag {
+        background: rgba(243, 240, 232, 0.14);
+        color: var(--beige);
+        border-color: rgba(243, 240, 232, 0.3);
+      }
+      .inner {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        display: grid;
+        gap: 1.5rem;
+      }
+      .tag {
+        display: inline-block;
+        align-self: start;
+        justify-self: start;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.75rem;
+        border: 1px solid var(--navy2);
+        color: var(--navy);
+        font-weight: 500;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 300;
+        color: var(--navy);
+      }
+      h1 {
+        font-size: clamp(2.4rem, 5vw, 4.4rem);
+        line-height: 1.05;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+        line-height: 1.12;
+      }
+      h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.45rem;
+      }
+      p {
+        line-height: 1.65;
+        font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+      }
+      .lead {
+        font-family: var(--serif);
+        font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+        line-height: 1.45;
+        max-width: 54ch;
+      }
+      .cols-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+        align-items: center;
+      }
+      .cols-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid rgba(38, 55, 71, 0.16);
+        padding: 1.35rem;
+      }
+      .dark .card {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(243, 240, 232, 0.22);
+        color: var(--beige);
+      }
+      .photo-frame {
+        background: var(--grey);
+        overflow: hidden;
+        max-height: 58vh;
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .swatches {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 0.75rem;
+      }
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.84rem;
+      }
+      .swatch i {
+        width: 22px;
+        height: 22px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        display: inline-block;
+      }
+      ul.clean {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 0.55rem;
+      }
+      ul.clean li {
+        padding-left: 1rem;
+        position: relative;
+        line-height: 1.5;
+      }
+      ul.clean li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--navy2);
+      }
+      .dark ul.clean li::before {
+        color: var(--grey);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--navy);
+        color: var(--beige);
+        border: 1px solid var(--navy);
+        padding: 0.7rem 1.35rem;
+        text-decoration: none;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .btn.light {
+        background: var(--beige);
+        color: var(--navy);
+        border-color: var(--beige);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--navy);
+      }
+      .dark .btn.ghost {
+        color: var(--beige);
+        border-color: var(--beige);
+      }
+      .cover-logo {
+        height: 58px;
+        width: auto;
+        margin-bottom: 0.5rem;
+      }
+      .toolbar {
+        background: #141b22;
+        color: var(--beige);
+        padding: 0.65rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.85rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .toolbar-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .toolbar button {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--beige);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 0.38rem 0.75rem;
+        font: inherit;
+        cursor: pointer;
+      }
+      .toolbar button:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .notes-drawer {
+        position: fixed;
+        left: 1rem;
+        right: 1rem;
+        bottom: 4.2rem;
+        max-width: 900px;
+        margin: 0 auto;
+        background: rgba(20, 27, 34, 0.94);
+        color: var(--beige);
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--grey);
+        z-index: 30;
+        font-size: 0.92rem;
+        line-height: 1.55;
+      }
+      .notes-drawer strong {
+        color: #f6c78d;
+      }
+
+      @media (max-width: 860px) {
+        .cols-2,
+        .cols-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        @page {
+          size: landscape;
+          margin: 0;
+        }
+        html,
+        body {
+          overflow: visible;
+          height: auto;
+          background: #fff;
+        }
+        .deck {
+          display: block;
+          height: auto;
+        }
+        .slides {
+          overflow: visible;
+        }
+        .slide {
+          position: static;
+          display: flex !important;
+          min-height: 100vh;
+          page-break-after: always;
+          break-after: page;
+        }
+        .toolbar,
+        .notes-drawer {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+      <div class="slides" id="slides">
+        <!-- SLIDE 1: CAPA -->
+        <section
+          class="slide dark active"
+          data-note="Apresentação rápida (15s): Sou a Catarina Pereira, do CTeSP de Design Multimédia e Audiovisuais. Hoje apresento o meu portefólio fotográfico e as duas experiências de Realidade Aumentada ancoradas no projeto «O Que Fica»."
+        >
+          <div class="inner cols-2">
+            <div style="display: grid; gap: 1.1rem">
+              <img
+                class="cover-logo"
+                src="../assets/images/logo.png"
+                alt="Catarina Pereira Fotografia"
+              />
+              <span class="tag">Produção Multimédia · Projeto Final · 2026/27</span>
+              <h1>Para além da imagem</h1>
+              <p class="lead">
+                Portefólio de fotografia documental com duas experiências de Realidade Aumentada
+                integradas — no papel, no ecrã e na câmara.
+              </p>
+              <p style="color: var(--grey)">
+                Catarina Pereira · CTeSP Design Multimédia e Audiovisuais · Escola Superior de
+                Tecnologia e Gestão · Universidade Politécnica de Portalegre
+              </p>
+            </div>
+            <div class="photo-frame">
+              <img src="../imagens/pg inicial.jpg" alt="Fotografia principal de O Que Fica" />
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: PARTE 1 - O PORTEFÓLIO (ESTRUTURA E DESIGN) -->
+        <section
+          class="slide"
+          data-note="Parte 1 (~1 min): Explicar a organização semântica do portefólio: abertura com vídeo do logótipo, página inicial com hero e projetos em destaque, galeria filtrável por categorias e páginas individuais de projeto. Destacar o design minimalista em azul-petróleo (#263747) e bege (#f3f0e8) com Inria Serif e Inter, pensado para não competir com as fotografias."
+        >
+          <div class="inner">
+            <span class="tag">1. O Portefólio · Estrutura e Design (2 min)</span>
+            <h2>Arquitetura limpa para dar lugar à fotografia</h2>
+            <div class="cols-2">
+              <div class="card">
+                <h3>Estrutura de páginas e pastas</h3>
+                <ul class="clean">
+                  <li><strong>Início (<code>index.html</code>):</strong> vídeo introdutório, hero «Para além da imagem», 3 projetos e faixa AR.</li>
+                  <li><strong>Portefólio (<code>pages/portfolio.html</code>):</strong> grelha assimétrica com filtros em JS (Documental, Rua, Eventos, Sessões, Desporto).</li>
+                  <li><strong>Projetos (<code>pages/projects/</code>):</strong> 3 séries documentadas com galeria em colunas e lightbox acessível.</li>
+                  <li><strong>Sobre mim &amp; Contactos:</strong> percurso em fotografia, formulário e mapa interativo.</li>
+                  <li><strong>AR dividida em duas pastas:</strong> <code>ar-impresso/</code> (webcam) e <code>ar-ecra/</code> (telemóvel).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Decisões de design e código</h3>
+                <ul class="clean">
+                  <li><strong>HTML5 semântico e CSS próprio</strong> (<code>style.css</code> + <code>responsive.css</code>), totalmente responsivo para computador e telemóvel.</li>
+                  <li><strong>Tipografia editorial:</strong> <em>Inria Serif</em> nos títulos + <em>Inter</em> no corpo de texto.</li>
+                  <li><strong>Paleta contida:</strong> evita distrações visuais perante as imagens a preto e branco e a cores.</li>
+                </ul>
+                <div class="swatches">
+                  <span class="swatch"><i style="background: #263747"></i>#263747 Navy</span>
+                  <span class="swatch"><i style="background: #526a7d"></i>#526a7d Slate</span>
+                  <span class="swatch"><i style="background: #f3f0e8"></i>#F3F0E8 Bege</span>
+                  <span class="swatch"><i style="background: #17191b"></i>#17191B Preto</span>
+                </div>
+                <div class="actions" style="margin-top: 1.2rem">
+                  <a class="btn" href="../index.html" target="_blank" rel="noopener">Abrir Portefólio →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: PARTE 1 - PROJETO À ESCOLHA (O QUE FICA) -->
+        <section
+          class="slide"
+          data-note="Parte 1 (~1 min): Apresentar o projeto escolhido: «O Que Fica», sobre as consequências do incêndio de Albergaria-a-Velha. Explicar porque foi este o projeto escolhido para ancorar a AR: as fotografias P&B mostram vestígios e silêncio, mas falta-lhes o movimento do fogo, o som do vento e os bastidores do registo."
+        >
+          <div class="inner">
+            <span class="tag">1. Projeto à Escolha · «O Que Fica»</span>
+            <h2>Albergaria-a-Velha: a perda, os vestígios e a resiliência</h2>
+            <p class="lead">
+              Série documental a preto e branco que investiga o que permanece depois do fogo e o
+              que só se percebe quando olhamos com atenção.
+            </p>
+            <div class="cols-3">
+              <div class="photo-frame"><img src="../imagens/o que fica/1.jpg" alt="O Que Fica 1" /></div>
+              <div class="photo-frame"><img src="../imagens/o que fica/3.jpg" alt="O Que Fica 3" /></div>
+              <div class="photo-frame"><img src="../imagens/o que fica/5.jpg" alt="O Que Fica 5" /></div>
+            </div>
+            <div class="actions">
+              <a class="btn" href="../pages/projects/o-que-fica.html" target="_blank" rel="noopener">
+                Ver página do projeto →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: PARTE 2 - EXPERIÊNCIA A AO VIVO -->
+        <section
+          class="slide dark"
+          data-note="Parte 2 (3 min): DEMONSTRAÇÃO AO VIVO! Abrir a Experiência A neste computador, mostrar o ecrã de entrada antes da câmara, clicar em Iniciar, segurar o postal impresso diante da webcam até aparecer o estado «Encontrado», mostrar as chamas/fumo/brasas + som do crepitar e clicar no ecrã para soprar a rajada de vento. Mostrar também o estado «Perdido» ao tapar/afastar o postal."
+        >
+          <div class="inner cols-2">
+            <div style="display: grid; gap: 1rem">
+              <span class="tag">2. Experiência A ao vivo · Webcam (3 min)</span>
+              <h2>O Impresso fora do ecrã</h2>
+              <p>
+                A Experiência A transforma um postal físico impresso de «O Que Fica» num convite
+                vivo diante da webcam do computador.
+              </p>
+              <div class="card">
+                <ul class="clean">
+                  <li><strong>Câmara:</strong> Webcam do computador.</li>
+                  <li><strong>Alvo:</strong> Postal físico impresso (<code>ar-impresso/alvo/</code>).</li>
+                  <li><strong>Efeito AR:</strong> Partículas em Three.js (chamas, fumo e brasas) + tag do projeto.</li>
+                  <li><strong>Áudio:</strong> Vento filtrado, fogo e estalidos sintetizados via Web Audio API.</li>
+                  <li><strong>Interação:</strong> Clique no ecrã gera uma rajada de vento visual e sonora.</li>
+                  <li><strong>UX obrigatória:</strong> Ecrã de entrada · estados À procura / Encontrado / Perdido · modo sem câmara.</li>
+                </ul>
+              </div>
+              <div class="actions">
+                <a class="btn light" href="../ar-impresso/index.html" target="_blank" rel="noopener">
+                  Abrir Experiência A ao vivo →
+                </a>
+              </div>
+            </div>
+            <div class="photo-frame">
+              <img src="../ar-impresso/alvo/alvo-impresso.jpg" alt="Postal impresso alvo da Experiência A" />
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: PARTE 3 - EXPERIÊNCIA B AO VIVO -->
+        <section
+          class="slide"
+          data-note="Parte 3 (3 min): DEMONSTRAÇÃO AO VIVO! Deixar o portefólio aberto neste computador (na página inicial ou neste próprio slide/página AR) e abrir no telemóvel o link HTTPS do GitHub Pages da Experiência B. Apontar a câmara do telemóvel para a fotografia no ecrã, mostrar as camadas 3D em profundidade (painéis de bastidores, prisma de luz e partículas), alternar os botões «Bastidores» / «Atmosfera 3D» e ativar o som."
+        >
+          <div class="inner cols-2">
+            <div class="photo-frame">
+              <img src="../ar-ecra/alvo/alvo-ecra.jpg" alt="Alvo no ecrã para Experiência B" />
+            </div>
+            <div style="display: grid; gap: 1rem">
+              <span class="tag">3. Experiência B ao vivo · Telemóvel (3 min)</span>
+              <h2>O Telemóvel dentro do portefólio</h2>
+              <p>
+                O ecrã do computador atua como montra minimalista; ao apontar o telemóvel, a câmara
+                revela o que não cabe na página estática.
+              </p>
+              <div class="card">
+                <ul class="clean">
+                  <li><strong>Câmara:</strong> Câmara traseira do telemóvel (HTTPS / GitHub Pages).</li>
+                  <li><strong>Alvo:</strong> A fotografia principal exibida no ecrã do portefólio.</li>
+                  <li><strong>Camadas 3D:</strong> Painéis editoriais de bastidores, prisma rotativo de luz/brasa e 60 partículas em profundidade (Z = 0.04 a 0.28).</li>
+                  <li><strong>Interação:</strong> Botões no telemóvel para alternar camadas (<em>Todas</em>, <em>Bastidores</em>, <em>Atmosfera</em>) + pulso ao tocar.</li>
+                </ul>
+              </div>
+              <div class="actions">
+                <a class="btn" href="../index.html" target="_blank" rel="noopener">Abrir Alvo (Início PC)</a>
+                <a class="btn ghost" href="../ar-ecra/index.html" target="_blank" rel="noopener">
+                  Abrir Experiência B →
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: PARTE 4 - A PERGUNTA DE CADA EXPERIÊNCIA -->
+        <section
+          class="slide dark"
+          data-note="Parte 4 (~1 min): Responder diretamente à pergunta obrigatória do enunciado para cada experiência: o que ganha por estar ancorado no objeto (postal impresso na A, ecrã do portefólio na B) que não ganharia num vídeo normal."
+        >
+          <div class="inner">
+            <span class="tag">4. Reflexão · A pergunta de cada experiência (2 min)</span>
+            <h2>O que isto ganha por estar ancorado no objeto, que não ganharia num vídeo?</h2>
+            <div class="cols-2">
+              <div class="card">
+                <h3>Experiência A — Ancorada no Impresso</h3>
+                <p>
+                  Um vídeo fecha a fotografia dentro de um retângulo passivo. Ancorada no postal
+                  impresso, a imagem torna-se um <strong>objeto físico de contacto</strong> que o
+                  visitante segura, aproxima e inclina diante da webcam: o fogo e o som respondem à
+                  presença real do papel e ao gesto do utilizador ao soprar o vento.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Experiência B — Ancorada no Ecrã</h3>
+                <p>
+                  Se colocássemos texto, vídeo e gráficos diretamente sobre a fotografia no site,
+                  destruiríamos a sobriedade do portefólio. Ancorada no ecrã do computador, a
+                  experiência transforma o telemóvel numa <strong>segunda lente</strong>: só quem
+                  aponta a câmara descobre os bastidores, a profundidade 3D por paralaxe e a camada
+                  sonora sem poluir a montra principal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: PARTE 4 - TÉCNICA, MEDIÇÕES E MELHORIAS -->
+        <section
+          class="slide"
+          data-note="Parte 4 (~1 min): Partilhar brevemente os dados técnicos (MindAR 1.2.5 + A-Frame 1.5.0, áudio 100% procedimental sem MP3s pesados, peso reduzido das páginas) e responder claramente ao que mudaria/expandiria com mais tempo."
+        >
+          <div class="inner">
+            <span class="tag">4. Execução Técnica e Próximos Passos</span>
+            <h2>Decisões, desempenho e o que mudaria com mais tempo</h2>
+            <div class="cols-2">
+              <div class="card">
+                <h3>Execução técnica &amp; medições</h3>
+                <ul class="clean">
+                  <li><strong>Motor único fiável:</strong> MindAR 1.2.5 + A-Frame 1.5.0 com filtro de estabilização e HUD próprio para os 3 estados.</li>
+                  <li><strong>Leveza web:</strong> HTML/CSS/JS totais ~55 KB; som sintetizado em Web Audio API (0 KB de ficheiros áudio).</li>
+                  <li><strong>Alvo compilado:</strong> <code>targets.mind</code> (1,10 MB, 2953×1969 px) partilhado em papel e ecrã.</li>
+                  <li><strong>Medição em direto:</strong> tempo até ao 1.º fotograma e FPS mostrados no palco durante a sessão.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>O que mudaria com mais tempo</h3>
+                <ul class="clean">
+                  <li><strong>Multi-alvo na série inteira:</strong> compilar todas as 6 fotografias de «O Que Fica» num único <code>.mind</code> para toda a exposição funcionar em AR.</li>
+                  <li><strong>Testemunhos reais:</strong> gravar áudios curtos de moradores de Albergaria-a-Velha para a Experiência B.</li>
+                  <li><strong>Modelo 3D fotogramétrico:</strong> reconstruir um objeto queimado real em 3D (<code>.glb</code>) para emergir da fotografia no ecrã.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: CONCLUSÃO / PERGUNTAS -->
+        <section
+          class="slide dark"
+          data-note="Fecho rápido: Obrigado! Estou disponível para responder às vossas perguntas."
+        >
+          <div class="inner" style="text-align: center; justify-items: center">
+            <span class="tag">Conclusão · Perguntas (5 min)</span>
+            <h1>O mesmo trabalho vive no papel, no ecrã e na câmara.</h1>
+            <p class="lead" style="text-align: center">
+              Obrigado pela atenção. Fico disponível para questões ou nova demonstração.
+            </p>
+            <div class="actions">
+              <a class="btn light" href="../index.html" target="_blank" rel="noopener">Portefólio</a>
+              <a class="btn ghost" href="../ar-impresso/index.html" target="_blank" rel="noopener">Experiência A</a>
+              <a class="btn ghost" href="../ar-ecra/index.html" target="_blank" rel="noopener">Experiência B</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="toolbar">
+        <div class="toolbar-group">
+          <button type="button" id="prev">← Anterior</button>
+          <span id="counter">1 / 8</span>
+          <button type="button" id="next">Seguinte →</button>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" id="toggle-notes">Guião (N)</button>
+          <button type="button" id="toggle-fs">Ecrã inteiro (F)</button>
+          <button type="button" id="print-pdf">Guardar PDF</button>
+        </div>
+      </footer>
+    </div>
+
+    <aside class="notes-drawer" id="notes" hidden>
+      <strong>Guião de fala:</strong> <span id="notes-text"></span>
+    </aside>
+
+    <script>
+      (function () {
+        const slides = Array.from(document.querySelectorAll(".slide"));
+        const counter = document.getElementById("counter");
+        const notesBox = document.getElementById("notes");
+        const notesText = document.getElementById("notes-text");
+        let idx = 0;
+
+        function show(n) {
+          idx = (n + slides.length) % slides.length;
+          slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+          counter.textContent = `${idx + 1} / ${slides.length}`;
+          notesText.textContent = slides[idx].dataset.note || "";
+        }
+
+        document.getElementById("prev").onclick = () => show(idx - 1);
+        document.getElementById("next").onclick = () => show(idx + 1);
+        document.getElementById("toggle-notes").onclick = () => {
+          notesBox.hidden = !notesBox.hidden;
+        };
+        document.getElementById("toggle-fs").onclick = () => {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        };
+        document.getElementById("print-pdf").onclick = () => window.print();
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === " ") {
+            e.preventDefault();
+            show(idx + 1);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            show(idx - 1);
+          } else if (e.key.toLowerCase() === "n") {
+            notesBox.hidden = !notesBox.hidden;
+          } else if (e.key.toLowerCase() === "f") {
+            document.getElementById("toggle-fs").click();
+          }
+        });
+
+        show(0);
+      })();
+    </script>
+  </body>
+</html>

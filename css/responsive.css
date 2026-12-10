@@ -70,6 +70,10 @@
   .galeria {
     columns: 2;
   }
+  .ar-grid,
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 560px) {
   .galeria {

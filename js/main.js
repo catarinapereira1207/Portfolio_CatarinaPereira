@@ -2,10 +2,12 @@
 
 const btn = document.querySelector(".menu-btn"),
   nav = document.getElementById("nav");
-btn.addEventListener("click", () => {
-  const o = nav.classList.toggle("open");
-  btn.setAttribute("aria-expanded", o);
-});
+if (btn && nav) {
+  btn.addEventListener("click", () => {
+    const o = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", o);
+  });
+}
 const io = new IntersectionObserver(
   (es) =>
     es.forEach((e) => {

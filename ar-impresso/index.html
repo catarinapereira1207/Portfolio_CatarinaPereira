@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Experiência A — AR no Impresso (Webcam) — Catarina Pereira Fotografia</title>
+    <meta
+      name="description"
+      content="Experiência A de Realidade Aumentada: mostra o postal impresso de «O Que Fica» à webcam do computador."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar para o conteúdo</a>
+
+    <header class="site-header">
+      <a class="logo" href="../index.html" aria-label="Catarina Pereira Fotografia — início">
+        <img
+          src="../assets/images/logo.png"
+          alt="Catarina Pereira Fotografia"
+          width="210"
+          height="76"
+        />
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../pages/portfolio.html">Portefólio</a></li>
+          <li><a href="../pages/about.html">Sobre mim</a></li>
+          <li><a href="../pages/ar.html" aria-current="page">Realidade Aumentada</a></li>
+          <li><a href="../pages/contact.html">Contactos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="wrap ar-page">
+        <p><a class="link" href="../pages/ar.html">← Voltar às experiências de AR</a></p>
+        <h1 class="reveal">Experiência A — O Impresso à Webcam</h1>
+        <p class="lead reveal">
+          Leva o portefólio para fora do ecrã: mostra o postal impresso de «O Que Fica» à webcam do
+          computador para ver as chamas, o fumo e o vento ganharem vida sobre o papel.
+        </p>
+
+        <!-- ECRÃ DE ENTRADA ANTES DE PEDIR A CÂMARA -->
+        <section id="ar-entry" class="ar-entry reveal" aria-labelledby="entry-title">
+          <h2 id="entry-title">Pronta para começar?</h2>
+          <p>
+            Esta página utiliza a <strong>câmara do computador (webcam)</strong> apenas no teu
+            navegador para reconhecer a fotografia impressa e sintetizar o som do fogo e do vento.
+            Nenhuma imagem é gravada ou enviada para servidores externos.
+          </p>
+          <div class="ar-actions">
+            <button class="btn" id="ar-start" type="button">Iniciar experiência (Webcam)</button>
+            <button class="btn ghost" id="ar-fallback" type="button">Ver sem câmara</button>
+          </div>
+        </section>
+
+        <!-- ESTADO E CONTROLOS -->
+        <div class="ar-status-row">
+          <span id="ar-state-badge" class="ar-badge" data-state="loading">Em espera</span>
+          <p id="ar-msg" role="status" class="msg">
+            Toca em «Iniciar experiência» e aponta o postal impresso à webcam.
+          </p>
+        </div>
+
+        <div class="ar-actions" style="margin-top: 1rem">
+          <button class="btn ghost" id="ar-sound" type="button" hidden>Som: ligado</button>
+          <button class="btn ghost" id="ar-reset" type="button" hidden>Reiniciar</button>
+        </div>
+
+        <!-- PALCO AR (MindAR + A-Frame) -->
+        <div id="ar-stage" class="stage" hidden>
+          <div id="ar-scene-mount"></div>
+          <div class="ar-hud">
+            <div class="ar-hud-top">
+              <div id="ar-hud-text" class="ar-hud-pill">A iniciar câmara…</div>
+              <div id="ar-perf" class="ar-hud-pill"></div>
+            </div>
+            <div id="ar-reticle" class="ar-reticle" aria-hidden="true"></div>
+            <div class="ar-hud-pill" style="align-self: flex-start">
+              Toca ou clica no ecrã para soprar uma rajada de vento
+            </div>
+          </div>
+        </div>
+
+        <!-- ALVO PARA DESCARREGAR E IMPRIMIR -->
+        <h2 class="reveal">Alvo para imprimir ou descarregar</h2>
+        <figure class="alvo alvo-printable reveal">
+          <img
+            src="./alvo/alvo-impresso.jpg"
+            alt="Postal impresso de «O Que Fica» — alvo da Experiência A"
+          />
+          <figcaption>
+            <strong>Postal-alvo «O Que Fica» (Albergaria-a-Velha)</strong> — Imprime esta imagem em
+            papel A5/A6 ou cartão sem brilho excessivo e mostra-a inteira à webcam.
+          </figcaption>
+          <div class="target-actions no-print">
+            <a class="btn" href="./alvo/alvo-impresso.jpg" download="alvo-impresso-o-que-fica.jpg">
+              Descarregar imagem-alvo (JPG)
+            </a>
+            <button class="btn ghost" id="print-btn" type="button">Imprimir postal-alvo</button>
+            <a class="btn ghost" href="./alvo/targets.mind" download="targets.mind">
+              Descarregar marcador (.mind)
+            </a>
+          </div>
+        </figure>
+
+        <!-- INSTRUÇÕES DE USO -->
+        <h2 class="reveal">Instruções de uso</h2>
+        <ol class="steps reveal">
+          <li>Imprime o postal-alvo acima (ou descarrega-o para imprimir em papel mate).</li>
+          <li>Abre esta página no computador (em HTTPS ou Live Server) e liga o som.</li>
+          <li>Clica em <strong>«Iniciar experiência (Webcam)»</strong> e autoriza o acesso à câmara.</li>
+          <li>
+            Segura o impresso em frente à webcam com boa iluminação e sem reflexos até o estado
+            mudar para <strong>«Encontrado»</strong>.
+          </li>
+          <li>Clica na área do vídeo para provocar uma rajada de vento nas chamas e no áudio.</li>
+        </ol>
+
+        <!-- VÍDEO DE DEMONSTRAÇÃO (20 A 50 s) -->
+        <h2 class="reveal">Vídeo de demonstração (20 a 50 s)</h2>
+        <div class="video-box reveal">
+          <video id="demo-video" controls playsinline preload="metadata" hidden></video>
+          <div id="demo-empty" class="video-empty">
+            <p>
+              <strong>Espaço pronto para o vídeo de demonstração:</strong> grava um vídeo de 20 a
+              50 segundos a mostrar o postal impresso à webcam do computador e guarda-o em
+              <code>media/demo-ar-impresso.mp4</code>. Assim que o ficheiro existir, aparecerá
+              automaticamente aqui.
+            </p>
+          </div>
+        </div>
+
+        <!-- PROCESSO, PERGUNTA DA EXPERIÊNCIA E FICHA TÉCNICA -->
+        <h2 class="reveal">Processo e ficha técnica</h2>
+
+        <div class="answer-box reveal">
+          <h3>O que é que isto ganha por estar ancorado neste objeto, que não ganharia num vídeo?</h3>
+          <p>
+            Ao ancorar a experiência num postal ou fotografia impressa que se segura nas mãos, o
+            visitante não é um espectador passivo de um vídeo linear: ele aproxima, inclina e
+            afasta um objeto físico do projeto «O Que Fica», transformando o papel estático num
+            convite vivo que transporta o portefólio para fora do ecrã. O fogo e o som respondem à
+            presença real do impresso diante da câmara e reagem ao gesto do utilizador.
+          </p>
+        </div>
+
+        <div class="tech-grid reveal">
+          <article class="tech-card">
+            <h3>Processo de desenvolvimento</h3>
+            <p>
+              A fotografia selecionada de Albergaria-a-Velha (2200×1467 px) foi escolhida pelo forte
+              contraste tonal a preto e branco, que gera muitos pontos característicos para o
+              compilador do MindAR. Sobre o plano ancorado foi criado um sistema de partículas em
+              Three.js com texturas procedurais em Canvas (chamas aditivas, fumo volumétrico e
+              brasas) e um motor de áudio generativo em Web Audio API (vento filtrado com LFO, rumor
+              grave de combustão e estalidos aleatórios).
+            </p>
+          </article>
+          <article class="tech-card">
+            <h3>Ficha técnica</h3>
+            <ul class="tech-list">
+              <li><strong>Motor AR:</strong> MindAR 1.2.5 (Image Tracking) + A-Frame 1.5.0</li>
+              <li><strong>Câmara alvo:</strong> Webcam do computador</li>
+              <li><strong>Objeto físico:</strong> Postal / folha impressa («O Que Fica»)</li>
+              <li><strong>Ficheiro de alvo:</strong> <code>ar-impresso/alvo/targets.mind</code> (2953×1969)</li>
+              <li><strong>Áudio:</strong> Web Audio API em tempo real (sem ficheiros áudio externos)</li>
+              <li><strong>Estados tratados:</strong> À procura · Encontrado · Perdido · Sem câmara</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="logo" href="../index.html">
+        <img
+          src="../assets/images/logo.png"
+          alt="Catarina Pereira Fotografia"
+          width="210"
+          height="76"
+        />
+      </a>
+      <ul class="contacts">
+        <li>
+          <a
+            href="https://www.instagram.com/catarinapereira_fotografia/"
+            rel="noopener"
+            aria-label="Instagram @catarinapereira_fotografia"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r=".6" />
+            </svg>
+            <span>@catarinapereira_fotografia</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+351932089514">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+              />
+            </svg>
+            <span>932 089 514</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:cat.photografia@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>cat.photografia@gmail.com</span>
+          </a>
+        </li>
+      </ul>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/ar-common.js"></script>
+    <script>
+      (function () {
+        const ALVO = "./alvo/targets.mind";
+        const FOTO = "./alvo/alvo-impresso.jpg";
+        const PROPORCAO = 1467 / 2200;
+        const FONTES = [-0.34, -0.17, 0, 0.17, 0.34];
+        let vento = 1;
+
+        function registerComponents() {
+          if (AFRAME.components["fogo-fumo"]) return;
+
+          AFRAME.registerComponent("fogo-fumo", {
+            init() {
+              const T = AFRAME.THREE;
+              const textura = (cores) => {
+                const c = document.createElement("canvas");
+                c.width = c.height = 64;
+                const g = c.getContext("2d");
+                const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+                cores.forEach(([p, cor]) => r.addColorStop(p, cor));
+                g.fillStyle = r;
+                g.fillRect(0, 0, 64, 64);
+                return new T.CanvasTexture(c);
+              };
+              const tFogo = textura([
+                [0, "rgba(255,220,120,1)"],
+                [0.3, "rgba(255,105,20,0.88)"],
+                [0.7, "rgba(185,35,0,0.38)"],
+                [1, "rgba(120,10,0,0)"],
+              ]);
+              const tFumo = textura([
+                [0, "rgba(25,25,28,0.85)"],
+                [0.6, "rgba(35,35,38,0.42)"],
+                [1, "rgba(40,40,44,0)"],
+              ]);
+              const criar = (n, tipo, map, mistura) =>
+                Array.from({ length: n }, () => {
+                  const mat = new T.SpriteMaterial({
+                    map,
+                    transparent: true,
+                    depthWrite: false,
+                    blending: mistura,
+                  });
+                  const s = new T.Sprite(mat);
+                  this.el.object3D.add(s);
+                  const p = { s, tipo };
+                  this.nascer(p, Math.random());
+                  return p;
+                });
+
+              this.part = [
+                ...criar(45, "fumo", tFumo, T.NormalBlending),
+                ...criar(55, "chama", tFogo, T.AdditiveBlending),
+                ...criar(25, "brasa", tFogo, T.AdditiveBlending),
+              ];
+
+              // Etiqueta flutuante subtil acima do postal
+              const tagTex = ARApp.makeCardTexture(
+                T,
+                ["O QUE FICA — ALBERGARIA-A-VELHA", "Toca no ecrã para soprar uma rajada de vento"],
+                { width: 640, height: 120, bg: "rgba(38,55,71,0.85)" },
+              );
+              const tagMat = new T.MeshBasicMaterial({ map: tagTex, transparent: true });
+              const tagMesh = new T.Mesh(new T.PlaneGeometry(0.76, 0.14), tagMat);
+              tagMesh.position.set(0, PROPORCAO / 2 + 0.1, 0.04);
+              this.el.object3D.add(tagMesh);
+            },
+            nascer(p, idade) {
+              p.x0 =
+                FONTES[Math.floor(Math.random() * FONTES.length)] + (Math.random() - 0.5) * 0.1;
+              p.y0 = -PROPORCAO / 2 + 0.03 + Math.random() * 0.05;
+              if (p.tipo === "chama") {
+                p.vida = 0.8 + Math.random() * 0.9;
+                p.vy = 0.12 + Math.random() * 0.18;
+                p.tam = 0.08 + Math.random() * 0.08;
+              } else if (p.tipo === "fumo") {
+                p.vida = 3 + Math.random() * 2.5;
+                p.vy = 0.08 + Math.random() * 0.1;
+                p.tam = 0.12 + Math.random() * 0.08;
+              } else {
+                p.vida = 1.8 + Math.random() * 1.5;
+                p.vy = 0.15 + Math.random() * 0.25;
+                p.tam = 0.014 + Math.random() * 0.012;
+              }
+              p.idade = idade * p.vida;
+              p.fase = Math.random() * 6.28;
+            },
+            tick(_tempo, dt) {
+              const d = Math.min(dt / 1000, 0.05);
+              vento += (1 - vento) * Math.min(d * 0.8, 1);
+              for (const p of this.part) {
+                p.idade += d;
+                if (p.idade >= p.vida) this.nascer(p, 0);
+                const t = p.idade / p.vida;
+                const desvio = p.tipo === "fumo" ? 0.05 : p.tipo === "brasa" ? 0.09 : 0.014;
+                const x = p.x0 + Math.sin(p.fase + p.idade * 3) * 0.015 + desvio * vento * p.idade;
+                const y = p.y0 + p.vy * p.idade * (p.tipo === "chama" ? 1 - t * 0.4 : 1);
+                p.s.position.set(x, y, 0.03 + (p.tipo === "fumo" ? 0.02 : 0));
+                let tam, op;
+                if (p.tipo === "chama") {
+                  tam = p.tam * (1 - t * 0.75);
+                  op = Math.sin(Math.PI * Math.min(t * 1.1, 1)) * 0.95;
+                } else if (p.tipo === "fumo") {
+                  tam = p.tam + t * 0.4;
+                  op = Math.min(t * 6, 1) * (1 - t) * 0.72;
+                } else {
+                  tam = p.tam;
+                  op = (1 - t) * (0.6 + 0.4 * Math.sin(p.idade * 30 + p.fase));
+                }
+                p.s.scale.set(
+                  p.tipo === "chama" ? tam * 0.75 : tam,
+                  p.tipo === "chama" ? tam * 1.35 : tam,
+                  1,
+                );
+                p.s.material.opacity = Math.max(op, 0);
+              }
+            },
+          });
+        }
+
+        ARApp.setupExperience({
+          targetMind: ALVO,
+          demoVideoUrl: "../media/demo-ar-impresso.mp4",
+          audioMode: "fire",
+          registerComponents,
+          searchingMessage: "À procura do alvo — mostra o postal impresso à webcam.",
+          foundMessage: "Alvo encontrado! Clica no ecrã para soprar uma rajada de vento.",
+          lostMessage: "Alvo perdido — volta a enquadrar o postal impresso na webcam.",
+          fallbackMessage: "Modo sem câmara: arrasta para observar em 3D e clica para soprar o vento.",
+          onInteract: () => {
+            vento = 3.2;
+          },
+          buildCameraScene: () => `
+            <a-scene
+              embedded
+              mindar-image="imageTargetSrc: ${ALVO}; autoStart: true; uiLoading: no; uiScanning: no; filterMinCF: 0.0001; filterBeta: 0.001; warmupTolerance: 5; missTolerance: 8; maxTrack: 1"
+              color-space="sRGB"
+              renderer="colorManagement: true; physicallyCorrectLights: true"
+              vr-mode-ui="enabled: false"
+              device-orientation-permission-ui="enabled: false">
+              <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+              <a-entity id="alvo" mindar-image-target="targetIndex: 0">
+                <a-entity fogo-fumo></a-entity>
+              </a-entity>
+            </a-scene>`,
+          buildFallbackScene: () => `
+            <a-scene
+              embedded
+              vr-mode-ui="enabled: false"
+              renderer="colorManagement: true"
+              background="color: #17191B">
+              <a-entity position="0 0 0.95">
+                <a-camera position="0 0 0" look-controls="touchEnabled: true"></a-camera>
+              </a-entity>
+              <a-image src="${FOTO}" width="1" height="${PROPORCAO}"></a-image>
+              <a-entity fogo-fumo></a-entity>
+            </a-scene>`,
+        });
+
+        const printBtn = document.getElementById("print-btn");
+        if (printBtn) {
+          printBtn.addEventListener("click", () => {
+            document.body.classList.add("print-target");
+            window.print();
+          });
+          window.addEventListener("afterprint", () => {
+            document.body.classList.remove("print-target");
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

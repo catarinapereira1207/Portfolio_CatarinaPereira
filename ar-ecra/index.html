@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Experiência B — AR no Ecrã (Telemóvel) — Catarina Pereira Fotografia</title>
+    <meta
+      name="description"
+      content="Experiência B de Realidade Aumentada: aponta o telemóvel ao ecrã do portefólio para revelar camadas de processo, luz e som."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar para o conteúdo</a>
+
+    <header class="site-header">
+      <a class="logo" href="../index.html" aria-label="Catarina Pereira Fotografia — início">
+        <img
+          src="../assets/images/logo.png"
+          alt="Catarina Pereira Fotografia"
+          width="210"
+          height="76"
+        />
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../pages/portfolio.html">Portefólio</a></li>
+          <li><a href="../pages/about.html">Sobre mim</a></li>
+          <li><a href="../pages/ar.html" aria-current="page">Realidade Aumentada</a></li>
+          <li><a href="../pages/contact.html">Contactos</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="wrap ar-page">
+        <p><a class="link" href="../pages/ar.html">← Voltar às experiências de AR</a></p>
+        <h1 class="reveal">Experiência B — O Telemóvel sobre o Ecrã</h1>
+        <p class="lead reveal">
+          Traz o telemóvel para dentro do portefólio: o ecrã do computador é a montra e a câmara do
+          telemóvel revela o que lá não cabe — os bastidores, as camadas em profundidade 3D e o som
+          do lugar.
+        </p>
+
+        <!-- ECRÃ DE ENTRADA ANTES DE PEDIR A CÂMARA -->
+        <section id="ar-entry" class="ar-entry reveal" aria-labelledby="entry-title">
+          <h2 id="entry-title">Abrir com a câmara do telemóvel</h2>
+          <p>
+            Esta experiência usa a <strong>câmara traseira do telemóvel</strong> para reconhecer a
+            fotografia principal de «O Que Fica» exibida no ecrã do computador (na página inicial do
+            portefólio, na página do projeto ou na imagem abaixo). Tudo funciona localmente no
+            navegador.
+          </p>
+          <div class="ar-actions">
+            <button class="btn" id="ar-start" type="button">Iniciar experiência (Telemóvel)</button>
+            <button class="btn ghost" id="ar-fallback" type="button">Ver sem câmara</button>
+          </div>
+        </section>
+
+        <!-- ESTADO E CONTROLOS -->
+        <div class="ar-status-row">
+          <span id="ar-state-badge" class="ar-badge" data-state="loading">Em espera</span>
+          <p id="ar-msg" role="status" class="msg">
+            Abre o portefólio no computador, toca em «Iniciar experiência» e aponta o telemóvel ao
+            ecrã.
+          </p>
+        </div>
+
+        <div class="ar-actions" style="margin-top: 1rem">
+          <button class="btn ghost" id="ar-sound" type="button" hidden>Som: ligado</button>
+          <button class="btn ghost" id="ar-reset" type="button" hidden>Reiniciar</button>
+        </div>
+
+        <!-- PALCO AR (MindAR + A-Frame) -->
+        <div id="ar-stage" class="stage" hidden>
+          <div id="ar-scene-mount"></div>
+          <div class="ar-hud">
+            <div class="ar-hud-top">
+              <div id="ar-hud-text" class="ar-hud-pill">A iniciar câmara…</div>
+              <div id="ar-perf" class="ar-hud-pill"></div>
+            </div>
+            <div id="ar-reticle" class="ar-reticle" aria-hidden="true"></div>
+            <div id="ar-layers" class="ar-layers" hidden>
+              <button type="button" class="on" data-layer="all">Todas as camadas</button>
+              <button type="button" data-layer="making">Bastidores e ficha</button>
+              <button type="button" data-layer="atmos">Atmosfera 3D</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALVO NO ECRÃ -->
+        <h2 class="reveal">Alvo exibido no ecrã do portefólio</h2>
+        <figure class="alvo reveal">
+          <img
+            src="./alvo/alvo-ecra.jpg"
+            alt="Fotografia exibida no ecrã do portefólio — alvo da Experiência B"
+          />
+          <figcaption>
+            Esta mesma fotografia aparece em destaque na <a class="link" href="../index.html">Página Inicial</a> e em
+            <a class="link" href="../pages/projects/o-que-fica.html">O Que Fica</a>. Abre o
+            portefólio no computador e aponta o telemóvel ao ecrã mantendo a imagem bem enquadrada.
+          </figcaption>
+          <div class="target-actions">
+            <a class="btn ghost" href="../index.html" target="_blank" rel="noopener">
+              Abrir página inicial num novo separador
+            </a>
+            <a class="btn ghost" href="./alvo/alvo-ecra.jpg" download="alvo-ecra-o-que-fica.jpg">
+              Descarregar imagem-alvo (JPG)
+            </a>
+            <a class="btn ghost" href="./alvo/targets.mind" download="targets.mind">
+              Descarregar marcador (.mind)
+            </a>
+          </div>
+        </figure>
+
+        <!-- INSTRUÇÕES DE USO -->
+        <h2 class="reveal">Instruções de uso</h2>
+        <ol class="steps reveal">
+          <li>No <strong>computador</strong>, abre o portefólio (página inicial ou projeto «O Que Fica»).</li>
+          <li>No <strong>telemóvel</strong>, abre esta página (em HTTPS no GitHub Pages) e ativa o som.</li>
+          <li>Toca em <strong>«Iniciar experiência (Telemóvel)»</strong> e permite o acesso à câmara.</li>
+          <li>
+            Aponta a câmara traseira para a fotografia no ecrã do computador, evitando reflexos fortes
+            de luz.
+          </li>
+          <li>
+            Quando o estado mudar para <strong>«Encontrado»</strong>, inclina ligeiramente o telemóvel
+            para sentir a profundidade 3D e usa os botões no canto inferior para alternar entre
+            <strong>Bastidores</strong> e <strong>Atmosfera 3D</strong>.
+          </li>
+        </ol>
+
+        <!-- VÍDEO DE DEMONSTRAÇÃO (20 A 50 s) -->
+        <h2 class="reveal">Vídeo de demonstração (20 a 50 s)</h2>
+        <div class="video-box reveal">
+          <video id="demo-video" controls playsinline preload="metadata" hidden></video>
+          <div id="demo-empty" class="video-empty">
+            <p>
+              <strong>Espaço pronto para o vídeo de demonstração:</strong> grava um vídeo de 20 a
+              50 segundos com o telemóvel a apontar para o ecrã do computador e guarda-o em
+              <code>media/demo-ar-ecra.mp4</code>. Assim que existir, será carregado aqui
+              automaticamente.
+            </p>
+          </div>
+        </div>
+
+        <!-- PROCESSO, PERGUNTA DA EXPERIÊNCIA E FICHA TÉCNICA -->
+        <h2 class="reveal">Processo e ficha técnica</h2>
+
+        <div class="answer-box reveal">
+          <h3>O que é que isto ganha por estar ancorado neste objeto, que não ganharia num vídeo?</h3>
+          <p>
+            Aqui o objeto físico é o próprio ecrã do computador onde o portefólio vive como montra
+            visual limpa e silenciosa. Ao apontar o telemóvel, o visitante desbloqueia uma segunda
+            camada espacial e sonora que não caberia na página sem quebrar o minimalismo editorial:
+            as notas de campo, o processo fotográfico e a profundidade em 3D descolam-se literalmente
+            do ecrã consoante o ângulo do telemóvel.
+          </p>
+        </div>
+
+        <div class="tech-grid reveal">
+          <article class="tech-card">
+            <h3>Processo de desenvolvimento</h3>
+            <p>
+              Para diferenciar da Experiência A (focada na materialidade do fogo sobre o papel), a
+              Experiência B constrói um diorama espacial em três planos de profundidade (Z = 0.04 a
+              0.28): painéis editoriais de bastidores gerados dinamicamente por CanvasTexture, um
+              prisma central em rotação que representa luz e memória, e partículas de cinza em
+              suspensão acompanhadas por uma paisagem sonora contemplativa em Web Audio API.
+            </p>
+          </article>
+          <article class="tech-card">
+            <h3>Ficha técnica</h3>
+            <ul class="tech-list">
+              <li><strong>Motor AR:</strong> MindAR 1.2.5 (Image Tracking) + A-Frame 1.5.0</li>
+              <li><strong>Câmara alvo:</strong> Câmara traseira do telemóvel</li>
+              <li><strong>Alvo no ecrã:</strong> Fotografia principal do portefólio («O Que Fica»)</li>
+              <li><strong>Ficheiro de alvo:</strong> <code>ar-ecra/alvo/targets.mind</code> (2953×1969)</li>
+              <li><strong>Camadas 3D:</strong> 2 painéis informativos · prisma interativo · 60 partículas</li>
+              <li><strong>Estados tratados:</strong> À procura · Encontrado · Perdido · Sem câmara</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="logo" href="../index.html">
+        <img
+          src="../assets/images/logo.png"
+          alt="Catarina Pereira Fotografia"
+          width="210"
+          height="76"
+        />
+      </a>
+      <ul class="contacts">
+        <li>
+          <a
+            href="https://www.instagram.com/catarinapereira_fotografia/"
+            rel="noopener"
+            aria-label="Instagram @catarinapereira_fotografia"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r=".6" />
+            </svg>
+            <span>@catarinapereira_fotografia</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+351932089514">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+              />
+            </svg>
+            <span>932 089 514</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:cat.photografia@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>cat.photografia@gmail.com</span>
+          </a>
+        </li>
+      </ul>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/ar-common.js"></script>
+    <script>
+      (function () {
+        const ALVO = "./alvo/targets.mind";
+        const FOTO = "./alvo/alvo-ecra.jpg";
+        const PROPORCAO = 1467 / 2200;
+        let pulseBoost = 0;
+
+        function registerComponents() {
+          if (AFRAME.components["camadas-invisiveis"]) return;
+
+          AFRAME.registerComponent("camadas-invisiveis", {
+            schema: {
+              modo: { type: "string", default: "all" },
+            },
+            init() {
+              const T = AFRAME.THREE;
+
+              this.grupoBastidores = new T.Group();
+              this.grupoAtmosfera = new T.Group();
+              this.el.object3D.add(this.grupoBastidores);
+              this.el.object3D.add(this.grupoAtmosfera);
+
+              // Moldura fina de profundidade sobre o ecrã
+              const borderGeo = new T.EdgesGeometry(new T.PlaneGeometry(1.02, PROPORCAO + 0.02));
+              const borderMat = new T.LineBasicMaterial({
+                color: 0xf3f0e8,
+                transparent: true,
+                opacity: 0.75,
+              });
+              const border = new T.LineSegments(borderGeo, borderMat);
+              border.position.set(0, 0, 0.025);
+              this.grupoBastidores.add(border);
+
+              // Painel 1: Bastidores & Ficha fotográfica
+              const tex1 = ARApp.makeCardTexture(
+                T,
+                [
+                  "BASTIDORES · O QUE FICA",
+                  "Albergaria-a-Velha · Pós-incêndio",
+                  "Registo P&B de alto contraste · Luz natural difusa",
+                  "Presença humana entre ruínas e reconstrução",
+                ],
+                { width: 760, height: 230, bg: "rgba(38,55,71,0.92)", border: "#f3f0e8" },
+              );
+              const card1 = new T.Mesh(
+                new T.PlaneGeometry(0.68, 0.21),
+                new T.MeshBasicMaterial({ map: tex1, transparent: true }),
+              );
+              card1.position.set(-0.22, PROPORCAO / 2 + 0.14, 0.12);
+              this.grupoBastidores.add(card1);
+
+              // Painel 2: O que o ecrã não mostra
+              const tex2 = ARApp.makeCardTexture(
+                T,
+                [
+                  "O QUE NÃO CABE NO ECRÃ",
+                  "O papel guarda o instante; a câmara abre o espaço",
+                  "Toca no ecrã para pulsar a luz e o vento",
+                ],
+                { width: 720, height: 195, bg: "rgba(23,25,27,0.90)", border: "#a7b0b8" },
+              );
+              const card2 = new T.Mesh(
+                new T.PlaneGeometry(0.64, 0.175),
+                new T.MeshBasicMaterial({ map: tex2, transparent: true }),
+              );
+              card2.position.set(0.2, -PROPORCAO / 2 - 0.12, 0.18);
+              this.grupoBastidores.add(card2);
+
+              // Prisma 3D de luz e brasa
+              const prismGeo = new T.OctahedronGeometry(0.095, 0);
+              const prismWire = new T.LineSegments(
+                new T.EdgesGeometry(prismGeo),
+                new T.LineBasicMaterial({ color: 0xf3f0e8, transparent: true, opacity: 0.9 }),
+              );
+              const core = new T.Mesh(
+                new T.OctahedronGeometry(0.045, 0),
+                new T.MeshBasicMaterial({ color: 0xff9a3c, transparent: true, opacity: 0.88 }),
+              );
+              this.prisma = new T.Group();
+              this.prisma.add(prismWire);
+              this.prisma.add(core);
+              this.prisma.position.set(0, 0.04, 0.24);
+              this.grupoAtmosfera.add(this.prisma);
+
+              // Partículas de cinza e luz em profundidade
+              const c = document.createElement("canvas");
+              c.width = c.height = 64;
+              const g = c.getContext("2d");
+              const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+              r.addColorStop(0, "rgba(255,205,130,0.95)");
+              r.addColorStop(0.5, "rgba(243,240,232,0.45)");
+              r.addColorStop(1, "rgba(243,240,232,0)");
+              g.fillStyle = r;
+              g.fillRect(0, 0, 64, 64);
+              const moteTex = new T.CanvasTexture(c);
+
+              this.motes = Array.from({ length: 60 }, (_, i) => {
+                const mat = new T.SpriteMaterial({
+                  map: moteTex,
+                  transparent: true,
+                  depthWrite: false,
+                  blending: T.AdditiveBlending,
+                });
+                const s = new T.Sprite(mat);
+                this.grupoAtmosfera.add(s);
+                const m = {
+                  s,
+                  x0: (Math.random() - 0.5) * 1.1,
+                  y0: (Math.random() - 0.5) * PROPORCAO,
+                  z0: 0.04 + Math.random() * 0.24,
+                  vy: 0.04 + Math.random() * 0.08,
+                  fase: i * 0.4 + Math.random() * 3,
+                  tam: 0.015 + Math.random() * 0.025,
+                };
+                s.position.set(m.x0, m.y0, m.z0);
+                s.scale.set(m.tam, m.tam, 1);
+                return m;
+              });
+            },
+            update() {
+              const m = this.data.modo;
+              if (this.grupoBastidores) {
+                this.grupoBastidores.visible = m === "all" || m === "making";
+              }
+              if (this.grupoAtmosfera) {
+                this.grupoAtmosfera.visible = m === "all" || m === "atmos";
+              }
+            },
+            tick(tempo, dt) {
+              const d = Math.min(dt / 1000, 0.05);
+              pulseBoost = Math.max(0, pulseBoost - d * 1.6);
+
+              if (this.prisma) {
+                this.prisma.rotation.y += d * (0.9 + pulseBoost * 2.5);
+                this.prisma.rotation.x = Math.sin(tempo * 0.0012) * 0.25;
+                const sc = 1 + pulseBoost * 0.45;
+                this.prisma.scale.set(sc, sc, sc);
+              }
+              if (this.motes) {
+                for (const m of this.motes) {
+                  m.s.position.y += m.vy * d * (1 + pulseBoost * 2);
+                  m.s.position.x = m.x0 + Math.sin(tempo * 0.0015 + m.fase) * 0.035;
+                  if (m.s.position.y > PROPORCAO / 2 + 0.15) {
+                    m.s.position.y = -PROPORCAO / 2 - 0.05;
+                  }
+                  m.s.material.opacity = 0.45 + 0.35 * Math.sin(tempo * 0.003 + m.fase);
+                }
+              }
+            },
+          });
+        }
+
+        ARApp.setupExperience({
+          targetMind: ALVO,
+          demoVideoUrl: "../media/demo-ar-ecra.mp4",
+          audioMode: "screen",
+          hasLayers: true,
+          registerComponents,
+          searchingMessage: "À procura do ecrã — aponta o telemóvel à fotografia do portefólio.",
+          foundMessage: "Alvo no ecrã reconhecido! Inclina o telemóvel para explorar as camadas 3D.",
+          lostMessage: "Alvo perdido — volta a apontar a câmara do telemóvel ao ecrã.",
+          fallbackMessage: "Modo sem câmara: arrasta para explorar as camadas espaciais em 3D.",
+          onInteract: () => {
+            pulseBoost = 1;
+          },
+          onLayerChange: (scene, layer) => {
+            const el = scene.querySelector("[camadas-invisiveis]");
+            if (el) el.setAttribute("camadas-invisiveis", "modo", layer);
+          },
+          buildCameraScene: () => `
+            <a-scene
+              embedded
+              mindar-image="imageTargetSrc: ${ALVO}; autoStart: true; uiLoading: no; uiScanning: no; filterMinCF: 0.0001; filterBeta: 0.001; warmupTolerance: 5; missTolerance: 8; maxTrack: 1"
+              color-space="sRGB"
+              renderer="colorManagement: true; physicallyCorrectLights: true"
+              vr-mode-ui="enabled: false"
+              device-orientation-permission-ui="enabled: false">
+              <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+              <a-entity id="alvo" mindar-image-target="targetIndex: 0">
+                <a-entity camadas-invisiveis="modo: all"></a-entity>
+              </a-entity>
+            </a-scene>`,
+          buildFallbackScene: () => `
+            <a-scene
+              embedded
+              vr-mode-ui="enabled: false"
+              renderer="colorManagement: true"
+              background="color: #17191B">
+              <a-entity position="0 0 1.05">
+                <a-camera position="0 0 0" look-controls="touchEnabled: true"></a-camera>
+              </a-entity>
+              <a-image src="${FOTO}" width="1" height="${PROPORCAO}"></a-image>
+              <a-entity camadas-invisiveis="modo: all"></a-entity>
+            </a-scene>`,
+        });
+      })();
+    </script>
+  </body>
+</html>

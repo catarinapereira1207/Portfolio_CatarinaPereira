@@ -1,0 +1,6 @@
+Coloca nesta pasta os dois vídeos de demonstração gravados (entre 20 e 50 segundos cada):
+
+1. demo-ar-impresso.mp4 — Gravação da Experiência A (a mostrar o postal impresso à webcam do computador, com chamas/fumo/som a funcionar).
+2. demo-ar-ecra.mp4 — Gravação da Experiência B (a apontar o telemóvel à fotografia aberta no ecrã do portefólio).
+
+As páginas ar-impresso/index.html e ar-ecra/index.html detetam e mostram automaticamente estes dois ficheiros assim que estiverem aqui dentro!

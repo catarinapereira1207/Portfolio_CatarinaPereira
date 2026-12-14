@@ -422,10 +422,10 @@
                 <ul class="clean">
                   <li><strong>Câmara:</strong> Webcam do computador.</li>
                   <li><strong>Alvo:</strong> Postal físico impresso (<code>ar-impresso/alvo/</code>).</li>
-                  <li><strong>Efeito AR:</strong> Partículas em Three.js (chamas, fumo e brasas) + tag do projeto.</li>
+                  <li><strong>Modelo 3D &amp; Fogo:</strong> Ruína reconstruída via Tripo 3D (<code>.glb</code>, 45k faces) + planos cruzados animados com o spritesheet 5×5 de fogo e fumo.</li>
                   <li><strong>Áudio:</strong> Vento filtrado, fogo e estalidos sintetizados via Web Audio API.</li>
-                  <li><strong>Interação:</strong> Clique no ecrã gera uma rajada de vento visual e sonora.</li>
-                  <li><strong>UX obrigatória:</strong> Ecrã de entrada · estados À procura / Encontrado / Perdido · modo sem câmara.</li>
+                  <li><strong>Interação:</strong> Clique no ecrã gera rajada de vento no fogo 3D e no áudio.</li>
+                  <li><strong>UX obrigatória:</strong> Ecrã de entrada · estados À procura / Encontrado / Perdido · modo sem câmara em 3D.</li>
                 </ul>
               </div>
               <div class="actions">
@@ -460,8 +460,8 @@
                 <ul class="clean">
                   <li><strong>Câmara:</strong> Câmara traseira do telemóvel (HTTPS / GitHub Pages).</li>
                   <li><strong>Alvo:</strong> A fotografia principal exibida no ecrã do portefólio.</li>
-                  <li><strong>Camadas 3D:</strong> Painéis editoriais de bastidores, prisma rotativo de luz/brasa e 60 partículas em profundidade (Z = 0.04 a 0.28).</li>
-                  <li><strong>Interação:</strong> Botões no telemóvel para alternar camadas (<em>Todas</em>, <em>Bastidores</em>, <em>Atmosfera</em>) + pulso ao tocar.</li>
+                  <li><strong>Camadas 3D:</strong> Modelo 3D da ruína (<code>ruina-o-que-fica.glb</code>), fogo 3D com spritesheet 5×5, painéis editoriais de bastidores e prisma luminoso.</li>
+                  <li><strong>Interação:</strong> Botões no telemóvel para alternar camadas (<em>Todas</em>, <em>Modelo 3D e Bastidores</em>, <em>Fogo e Atmosfera 3D</em>).</li>
                 </ul>
               </div>
               <div class="actions">
@@ -519,9 +519,8 @@
                 <h3>Execução técnica &amp; medições</h3>
                 <ul class="clean">
                   <li><strong>Motor único fiável:</strong> MindAR 1.2.5 + A-Frame 1.5.0 com filtro de estabilização e HUD próprio para os 3 estados.</li>
-                  <li><strong>Leveza web:</strong> HTML/CSS/JS totais ~55 KB; som sintetizado em Web Audio API (0 KB de ficheiros áudio).</li>
-                  <li><strong>Alvo compilado:</strong> <code>targets.mind</code> (1,10 MB, 2953×1969 px) partilhado em papel e ecrã.</li>
-                  <li><strong>Medição em direto:</strong> tempo até ao 1.º fotograma e FPS mostrados no palco durante a sessão.</li>
+                  <li><strong>Otimização 3D:</strong> FBX original de 56 MB (1,86M faces) reduzido no Blender para <code>.glb</code> de 1,94 MB (45k faces) + spritesheets 5×5.</li>
+                  <li><strong>Leveza web:</strong> som 100% Web Audio API (0 KB de MP3s) e medição em direto de 1.º fotograma e FPS.</li>
                 </ul>
               </div>
               <div class="card">

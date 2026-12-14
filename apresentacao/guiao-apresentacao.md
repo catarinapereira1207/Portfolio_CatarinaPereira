@@ -19,7 +19,7 @@
   2. Mostra o **ecrã de entrada** antes da câmara (explica que pede permissão com clareza e tem opção *Ver sem câmara*).
   3. Clica em **Iniciar experiência (Webcam)**.
   4. Mostra primeiro o estado **À procura**, depois segura o postal impresso diante da webcam até aparecer **Encontrado**.
-  5. Mostra as chamas, o fumo e as brasas a subir do papel com o som do fogo e do vento; **clica no ecrã** para soprar uma rajada de vento.
+  5. Mostra o **modelo 3D da ruína** (gerado via Tripo 3D e otimizado em Blender) a emergir do papel com o **fogo animado do spritesheet 5×5**, fumo e brasas + som do crepitar; **clica no ecrã** para soprar uma rajada de vento.
   6. Tapa ou afasta rapidamente o postal para provar o estado **Perdido** (o som reduz e a mira volta).
 - *(Plano B se a câmara falhar na sala: usar «Ver sem câmara» ou o vídeo em `media/demo-ar-impresso.mp4`, e voltar a testar no fim da sessão).*
 

@@ -6,7 +6,7 @@
     <title>Experiência A — AR no Impresso (Webcam) — Catarina Pereira Fotografia</title>
     <meta
       name="description"
-      content="Experiência A de Realidade Aumentada: mostra o postal impresso de «O Que Fica» à webcam do computador."
+      content="Experiência A de Realidade Aumentada: mostra o postal impresso de «O Que Fica» à webcam para ver o modelo 3D e o fogo ganharem vida sobre o papel."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +47,7 @@
         <h1 class="reveal">Experiência A — O Impresso à Webcam</h1>
         <p class="lead reveal">
           Leva o portefólio para fora do ecrã: mostra o postal impresso de «O Que Fica» à webcam do
-          computador para ver as chamas, o fumo e o vento ganharem vida sobre o papel.
+          computador para fazer emergir o cenário reconstruído em 3D com chamas, fumo e som.
         </p>
 
         <!-- ECRÃ DE ENTRADA ANTES DE PEDIR A CÂMARA -->
@@ -55,12 +55,13 @@
           <h2 id="entry-title">Pronta para começar?</h2>
           <p>
             Esta página utiliza a <strong>câmara do computador (webcam)</strong> apenas no teu
-            navegador para reconhecer a fotografia impressa e sintetizar o som do fogo e do vento.
-            Nenhuma imagem é gravada ou enviada para servidores externos.
+            navegador para reconhecer a fotografia impressa e projetar o modelo 3D da ruína com o
+            fogo animado e som sintetizado. Nenhuma imagem é gravada ou enviada para fora do teu
+            dispositivo.
           </p>
           <div class="ar-actions">
             <button class="btn" id="ar-start" type="button">Iniciar experiência (Webcam)</button>
-            <button class="btn ghost" id="ar-fallback" type="button">Ver sem câmara</button>
+            <button class="btn ghost" id="ar-fallback" type="button">Ver sem câmara (3D)</button>
           </div>
         </section>
 
@@ -77,7 +78,7 @@
           <button class="btn ghost" id="ar-reset" type="button" hidden>Reiniciar</button>
         </div>
 
-        <!-- PALCO AR (MindAR + A-Frame) -->
+        <!-- PALCO AR (MindAR + A-Frame 3D) -->
         <div id="ar-stage" class="stage" hidden>
           <div id="ar-scene-mount"></div>
           <div class="ar-hud">
@@ -87,7 +88,7 @@
             </div>
             <div id="ar-reticle" class="ar-reticle" aria-hidden="true"></div>
             <div class="ar-hud-pill" style="align-self: flex-start">
-              Toca ou clica no ecrã para soprar uma rajada de vento
+              Toca ou clica no ecrã para soprar uma rajada de vento sobre o fogo 3D
             </div>
           </div>
         </div>
@@ -118,13 +119,13 @@
         <h2 class="reveal">Instruções de uso</h2>
         <ol class="steps reveal">
           <li>Imprime o postal-alvo acima (ou descarrega-o para imprimir em papel mate).</li>
-          <li>Abre esta página no computador (em HTTPS ou Live Server) e liga o som.</li>
+          <li>Abre esta página no computador (em HTTPS no GitHub Pages ou Live Server) e liga o som.</li>
           <li>Clica em <strong>«Iniciar experiência (Webcam)»</strong> e autoriza o acesso à câmara.</li>
           <li>
-            Segura o impresso em frente à webcam com boa iluminação e sem reflexos até o estado
-            mudar para <strong>«Encontrado»</strong>.
+            Segura o impresso em frente à webcam até o estado mudar para <strong>«Encontrado»</strong>
+            e o modelo 3D da ruína emergir sobre a fotografia.
           </li>
-          <li>Clica na área do vídeo para provocar uma rajada de vento nas chamas e no áudio.</li>
+          <li>Clica na área do vídeo para soprar uma rajada de vento nas chamas 3D e no áudio.</li>
         </ol>
 
         <!-- VÍDEO DE DEMONSTRAÇÃO (20 A 50 s) -->
@@ -147,11 +148,11 @@
         <div class="answer-box reveal">
           <h3>O que é que isto ganha por estar ancorado neste objeto, que não ganharia num vídeo?</h3>
           <p>
-            Ao ancorar a experiência num postal ou fotografia impressa que se segura nas mãos, o
-            visitante não é um espectador passivo de um vídeo linear: ele aproxima, inclina e
-            afasta um objeto físico do projeto «O Que Fica», transformando o papel estático num
-            convite vivo que transporta o portefólio para fora do ecrã. O fogo e o som respondem à
-            presença real do impresso diante da câmara e reagem ao gesto do utilizador.
+            Ao ancorar a experiência num postal físico impresso que se segura diante da webcam, a
+            fotografia plana ganha literalmente profundidade: a arquitetura queimada reconstruída em
+            3D sai para fora do papel com fogo volumétrico e fumo, acompanhando cada inclinação das
+            mãos do visitante e reagindo ao seu gesto ao soprar vento — algo impossível num vídeo
+            linear fechado dentro do ecrã.
           </p>
         </div>
 
@@ -159,22 +160,23 @@
           <article class="tech-card">
             <h3>Processo de desenvolvimento</h3>
             <p>
-              A fotografia selecionada de Albergaria-a-Velha (2200×1467 px) foi escolhida pelo forte
-              contraste tonal a preto e branco, que gera muitos pontos característicos para o
-              compilador do MindAR. Sobre o plano ancorado foi criado um sistema de partículas em
-              Three.js com texturas procedurais em Canvas (chamas aditivas, fumo volumétrico e
-              brasas) e um motor de áudio generativo em Web Audio API (vento filtrado com LFO, rumor
-              grave de combustão e estalidos aleatórios).
+              A partir da fotografia original de Albergaria-a-Velha, foi gerado um modelo 3D da
+              ruína via Tripo 3D e otimizado no Blender para formato WebGL leve (<code>.glb</code>,
+              ~1,94 MB, 45 000 faces com texturas PBR 1024 px). Para o fogo, substituiu-se a camada
+              2D por planos cruzados volumétricos animados através do spritesheet 5×5
+              (<code>fogo-sprite-5x5.png</code>), fumo em spritesheet (<code>fumo-sprite.png</code>),
+              brasas e uma luz dinâmica que ilumina as paredes em tempo real.
             </p>
           </article>
           <article class="tech-card">
             <h3>Ficha técnica</h3>
             <ul class="tech-list">
               <li><strong>Motor AR:</strong> MindAR 1.2.5 (Image Tracking) + A-Frame 1.5.0</li>
+              <li><strong>Modelo 3D:</strong> <code>assets/models/ruina-o-que-fica.glb</code> (Tripo 3D → Blender GLB)</li>
+              <li><strong>Spritesheets:</strong> <code>fogo-sprite-5x5.png</code> (25 frames) + <code>fumo-sprite.png</code></li>
               <li><strong>Câmara alvo:</strong> Webcam do computador</li>
-              <li><strong>Objeto físico:</strong> Postal / folha impressa («O Que Fica»)</li>
               <li><strong>Ficheiro de alvo:</strong> <code>ar-impresso/alvo/targets.mind</code> (2953×1969)</li>
-              <li><strong>Áudio:</strong> Web Audio API em tempo real (sem ficheiros áudio externos)</li>
+              <li><strong>Áudio:</strong> Web Audio API em tempo real (vento, combustão e estalidos)</li>
               <li><strong>Estados tratados:</strong> À procura · Encontrado · Perdido · Sem câmara</li>
             </ul>
           </article>
@@ -233,119 +235,25 @@
     <script>
       (function () {
         const ALVO = "./alvo/targets.mind";
-        const FOTO = "./alvo/alvo-impresso.jpg";
+        const MODELO = "../assets/models/ruina-o-que-fica.glb";
         const PROPORCAO = 1467 / 2200;
-        const FONTES = [-0.34, -0.17, 0, 0.17, 0.34];
-        let vento = 1;
 
         function registerComponents() {
-          if (AFRAME.components["fogo-fumo"]) return;
-
-          AFRAME.registerComponent("fogo-fumo", {
+          if (AFRAME.components["etiqueta-3d"]) return;
+          AFRAME.registerComponent("etiqueta-3d", {
             init() {
               const T = AFRAME.THREE;
-              const textura = (cores) => {
-                const c = document.createElement("canvas");
-                c.width = c.height = 64;
-                const g = c.getContext("2d");
-                const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-                cores.forEach(([p, cor]) => r.addColorStop(p, cor));
-                g.fillStyle = r;
-                g.fillRect(0, 0, 64, 64);
-                return new T.CanvasTexture(c);
-              };
-              const tFogo = textura([
-                [0, "rgba(255,220,120,1)"],
-                [0.3, "rgba(255,105,20,0.88)"],
-                [0.7, "rgba(185,35,0,0.38)"],
-                [1, "rgba(120,10,0,0)"],
-              ]);
-              const tFumo = textura([
-                [0, "rgba(25,25,28,0.85)"],
-                [0.6, "rgba(35,35,38,0.42)"],
-                [1, "rgba(40,40,44,0)"],
-              ]);
-              const criar = (n, tipo, map, mistura) =>
-                Array.from({ length: n }, () => {
-                  const mat = new T.SpriteMaterial({
-                    map,
-                    transparent: true,
-                    depthWrite: false,
-                    blending: mistura,
-                  });
-                  const s = new T.Sprite(mat);
-                  this.el.object3D.add(s);
-                  const p = { s, tipo };
-                  this.nascer(p, Math.random());
-                  return p;
-                });
-
-              this.part = [
-                ...criar(45, "fumo", tFumo, T.NormalBlending),
-                ...criar(55, "chama", tFogo, T.AdditiveBlending),
-                ...criar(25, "brasa", tFogo, T.AdditiveBlending),
-              ];
-
-              // Etiqueta flutuante subtil acima do postal
-              const tagTex = ARApp.makeCardTexture(
+              const tex = ARApp.makeCardTexture(
                 T,
-                ["O QUE FICA — ALBERGARIA-A-VELHA", "Toca no ecrã para soprar uma rajada de vento"],
-                { width: 640, height: 120, bg: "rgba(38,55,71,0.85)" },
+                ["O QUE FICA — ALBERGARIA-A-VELHA", "Clica no ecrã para soprar uma rajada de vento"],
+                { width: 640, height: 120, bg: "rgba(38,55,71,0.86)", border: "#f3f0e8" },
               );
-              const tagMat = new T.MeshBasicMaterial({ map: tagTex, transparent: true });
-              const tagMesh = new T.Mesh(new T.PlaneGeometry(0.76, 0.14), tagMat);
-              tagMesh.position.set(0, PROPORCAO / 2 + 0.1, 0.04);
-              this.el.object3D.add(tagMesh);
-            },
-            nascer(p, idade) {
-              p.x0 =
-                FONTES[Math.floor(Math.random() * FONTES.length)] + (Math.random() - 0.5) * 0.1;
-              p.y0 = -PROPORCAO / 2 + 0.03 + Math.random() * 0.05;
-              if (p.tipo === "chama") {
-                p.vida = 0.8 + Math.random() * 0.9;
-                p.vy = 0.12 + Math.random() * 0.18;
-                p.tam = 0.08 + Math.random() * 0.08;
-              } else if (p.tipo === "fumo") {
-                p.vida = 3 + Math.random() * 2.5;
-                p.vy = 0.08 + Math.random() * 0.1;
-                p.tam = 0.12 + Math.random() * 0.08;
-              } else {
-                p.vida = 1.8 + Math.random() * 1.5;
-                p.vy = 0.15 + Math.random() * 0.25;
-                p.tam = 0.014 + Math.random() * 0.012;
-              }
-              p.idade = idade * p.vida;
-              p.fase = Math.random() * 6.28;
-            },
-            tick(_tempo, dt) {
-              const d = Math.min(dt / 1000, 0.05);
-              vento += (1 - vento) * Math.min(d * 0.8, 1);
-              for (const p of this.part) {
-                p.idade += d;
-                if (p.idade >= p.vida) this.nascer(p, 0);
-                const t = p.idade / p.vida;
-                const desvio = p.tipo === "fumo" ? 0.05 : p.tipo === "brasa" ? 0.09 : 0.014;
-                const x = p.x0 + Math.sin(p.fase + p.idade * 3) * 0.015 + desvio * vento * p.idade;
-                const y = p.y0 + p.vy * p.idade * (p.tipo === "chama" ? 1 - t * 0.4 : 1);
-                p.s.position.set(x, y, 0.03 + (p.tipo === "fumo" ? 0.02 : 0));
-                let tam, op;
-                if (p.tipo === "chama") {
-                  tam = p.tam * (1 - t * 0.75);
-                  op = Math.sin(Math.PI * Math.min(t * 1.1, 1)) * 0.95;
-                } else if (p.tipo === "fumo") {
-                  tam = p.tam + t * 0.4;
-                  op = Math.min(t * 6, 1) * (1 - t) * 0.72;
-                } else {
-                  tam = p.tam;
-                  op = (1 - t) * (0.6 + 0.4 * Math.sin(p.idade * 30 + p.fase));
-                }
-                p.s.scale.set(
-                  p.tipo === "chama" ? tam * 0.75 : tam,
-                  p.tipo === "chama" ? tam * 1.35 : tam,
-                  1,
-                );
-                p.s.material.opacity = Math.max(op, 0);
-              }
+              const mesh = new T.Mesh(
+                new T.PlaneGeometry(0.76, 0.14),
+                new T.MeshBasicMaterial({ map: tex, transparent: true }),
+              );
+              mesh.position.set(0, PROPORCAO / 2 + 0.24, 0.35);
+              this.el.object3D.add(mesh);
             },
           });
         }
@@ -356,12 +264,9 @@
           audioMode: "fire",
           registerComponents,
           searchingMessage: "À procura do alvo — mostra o postal impresso à webcam.",
-          foundMessage: "Alvo encontrado! Clica no ecrã para soprar uma rajada de vento.",
+          foundMessage: "Alvo encontrado! Modelo 3D e fogo ativos. Clica no ecrã para soprar o vento.",
           lostMessage: "Alvo perdido — volta a enquadrar o postal impresso na webcam.",
-          fallbackMessage: "Modo sem câmara: arrasta para observar em 3D e clica para soprar o vento.",
-          onInteract: () => {
-            vento = 3.2;
-          },
+          fallbackMessage: "Modo sem câmara (3D): arrasta para explorar a ruína e clica para soprar o vento.",
           buildCameraScene: () => `
             <a-scene
               embedded
@@ -370,22 +275,43 @@
               renderer="colorManagement: true; physicallyCorrectLights: true"
               vr-mode-ui="enabled: false"
               device-orientation-permission-ui="enabled: false">
+              <a-assets>
+                <a-asset-item id="ruina-glb" src="${MODELO}"></a-asset-item>
+              </a-assets>
+              <a-light type="ambient" color="#d9e2ec" intensity="1.05"></a-light>
+              <a-light type="directional" position="1.2 2 2.2" color="#fff6eb" intensity="1.15"></a-light>
               <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
               <a-entity id="alvo" mindar-image-target="targetIndex: 0">
-                <a-entity fogo-fumo></a-entity>
+                <a-gltf-model
+                  src="#ruina-glb"
+                  position="0 -0.34 0.36"
+                  scale="0.96 0.96 0.96">
+                </a-gltf-model>
+                <a-entity position="0 -0.34 0.36" fogo-3d="baseUrl: ../assets/textures/; scale: 0.96"></a-entity>
+                <a-entity etiqueta-3d></a-entity>
               </a-entity>
             </a-scene>`,
           buildFallbackScene: () => `
             <a-scene
               embedded
               vr-mode-ui="enabled: false"
-              renderer="colorManagement: true"
+              color-space="sRGB"
+              renderer="colorManagement: true; physicallyCorrectLights: true"
               background="color: #17191B">
-              <a-entity position="0 0 0.95">
+              <a-assets>
+                <a-asset-item id="ruina-glb" src="${MODELO}"></a-asset-item>
+              </a-assets>
+              <a-light type="ambient" color="#d9e2ec" intensity="1.1"></a-light>
+              <a-light type="directional" position="1.5 2 2.5" color="#fff6eb" intensity="1.2"></a-light>
+              <a-entity position="0 0.08 1.28">
                 <a-camera position="0 0 0" look-controls="touchEnabled: true"></a-camera>
               </a-entity>
-              <a-image src="${FOTO}" width="1" height="${PROPORCAO}"></a-image>
-              <a-entity fogo-fumo></a-entity>
+              <a-entity
+                position="0 -0.44 0"
+                animation="property: rotation; from: 0 -16 0; to: 0 16 0; dur: 8000; dir: alternate; loop: true; easing: easeInOutSine">
+                <a-gltf-model src="#ruina-glb" scale="1.15 1.15 1.15"></a-gltf-model>
+                <a-entity fogo-3d="baseUrl: ../assets/textures/; scale: 1.15"></a-entity>
+              </a-entity>
             </a-scene>`,
         });
 

@@ -80,10 +80,13 @@ Na Experiência B, o objeto físico é o **próprio ecrã do computador** onde o
 |---|---|
 | `index.html` | 6,6 KB |
 | `pages/ar.html` | 6,2 KB |
-| `ar-impresso/index.html` | 17,6 KB |
-| `ar-ecra/index.html` | 19,4 KB |
+| `ar-impresso/index.html` | 14,7 KB |
+| `ar-ecra/index.html` | 16,6 KB |
 | `css/style.css` + `css/responsive.css` | 16,3 KB |
-| `js/main.js` + `js/ar-common.js` | 19,4 KB |
+| `js/main.js` + `js/ar-common.js` | 21,9 KB |
+| `assets/models/ruina-o-que-fica.glb` (Tripo 3D → Blender GLB) | 1 982,2 KB (1,94 MB) |
+| `assets/textures/fogo-sprite-5x5.png` (Spritesheet 5×5) | 305,4 KB |
+| `assets/textures/fumo-sprite.png` (Spritesheet de fumo) | 905,8 KB |
 | `imagens/pg inicial.jpg` / `alvo-impresso.jpg` / `alvo-ecra.jpg` | 525,3 KB |
 | `ar-impresso/alvo/targets.mind` | 1 121,3 KB (1,10 MB) |
 | `assets/images/logo.png` | 367,3 KB |
@@ -112,7 +115,7 @@ Na Experiência B, o objeto físico é o **próprio ecrã do computador** onde o
 - **A-Frame 1.5.0** — Framework WebXR / 3D para HTML ([aframe.io](https://aframe.io)) — Licença MIT
 - **MindAR 1.2.5** (`mindar-image-aframe`) — Biblioteca de Image Tracking WebAR ([hiukim.github.io/mind-ar-js-doc](https://hiukim.github.io/mind-ar-js-doc/)) — Licença MIT
 - **Tipografias Google Fonts** — *Inria Serif* e *Inter*
-- **Fotografias, logótipo e vídeo de abertura** — Autoria própria de Catarina Pereira
+- **Fotografias, logótipo, vídeo de abertura e modelo 3D (Tripo + spritesheets)** — Autoria e preparação por Catarina Pereira (modelo 3D convertido de FBX para GLB otimizado em Blender)
 - **Áudio nas experiências AR** — Síntese procedural original via Web Audio API (sem bancos de som externos)
 
 ---

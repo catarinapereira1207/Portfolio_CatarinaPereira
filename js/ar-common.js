@@ -1,4 +1,4 @@
-/* ar-common.js — Motor partilhado MindAR + A-Frame + Web Audio para Experiência A e B */
+/* ar-common.js — Motor partilhado MindAR + A-Frame + Web Audio + Fogo 3D para Experiência A e B */
 
 window.ARApp = (function () {
   const CDN_AFRAME = [
@@ -11,6 +11,7 @@ window.ARApp = (function () {
   ];
 
   let libsLoaded = false;
+  let windFactor = 1;
 
   function loadScript(src) {
     return new Promise((resolve, reject) => {
@@ -52,6 +53,7 @@ window.ARApp = (function () {
       }
       libsLoaded = true;
     }
+    registerFogo3D();
     if (typeof registerComponents === "function") {
       registerComponents();
     }
@@ -64,6 +66,206 @@ window.ARApp = (function () {
     } catch {
       return false;
     }
+  }
+
+  /* ---------- COMPONENTE A-FRAME: FOGO 3D (SPRITESHEET 5x5 + FUMO + BRASAS + LUZ) ---------- */
+  function registerFogo3D() {
+    if (!window.AFRAME || AFRAME.components["fogo-3d"]) return;
+
+    AFRAME.registerComponent("fogo-3d", {
+      schema: {
+        baseUrl: { type: "string", default: "../assets/textures/" },
+        scale: { type: "number", default: 1 },
+      },
+      init() {
+        const T = AFRAME.THREE;
+        const sc = this.data.scale;
+        const root = new T.Group();
+        root.scale.set(sc, sc, sc);
+        this.el.object3D.add(root);
+
+        // Luz dinâmica de fogo para iluminar o modelo 3D da ruína
+        this.fireLight = new T.PointLight(0xff7b29, 2.2, 3.2, 1.5);
+        this.fireLight.position.set(0, 0.35, 0.25);
+        root.add(this.fireLight);
+
+        // Pontos de fogo distribuídos dentro da ruína 3D
+        const flameSpots = [
+          { x: -0.22, y: 0.16, z: 0.12, w: 0.28, h: 0.38, speed: 20, offset: 0 },
+          { x: 0.0, y: 0.14, z: -0.05, w: 0.34, h: 0.44, speed: 18, offset: 7 },
+          { x: 0.22, y: 0.18, z: 0.18, w: 0.26, h: 0.34, speed: 22, offset: 13 },
+          { x: -0.14, y: 0.45, z: -0.08, w: 0.22, h: 0.28, speed: 19, offset: 19 },
+          { x: 0.15, y: 0.12, z: -0.22, w: 0.3, h: 0.4, speed: 17, offset: 4 },
+        ];
+
+        this.flames = [];
+        const fireImg = new Image();
+        fireImg.onload = () => {
+          flameSpots.forEach((sp) => {
+            const tex = new T.Texture(fireImg);
+            tex.colorSpace = T.SRGBColorSpace;
+            tex.wrapS = T.RepeatWrapping;
+            tex.wrapT = T.RepeatWrapping;
+            tex.repeat.set(1 / 5, 1 / 5);
+            tex.needsUpdate = true;
+
+            const mat = new T.MeshBasicMaterial({
+              map: tex,
+              transparent: true,
+              depthWrite: false,
+              side: T.DoubleSide,
+              blending: T.AdditiveBlending,
+              opacity: 0.95,
+            });
+
+            // Planos cruzados em 3D (0° e 90°) para dar volume em qualquer ângulo
+            const group = new T.Group();
+            group.position.set(sp.x, sp.y, sp.z);
+            const geo = new T.PlaneGeometry(sp.w, sp.h);
+            const p1 = new T.Mesh(geo, mat);
+            const p2 = new T.Mesh(geo, mat);
+            p2.rotation.y = Math.PI / 2;
+            const p3 = new T.Mesh(geo, mat);
+            p3.rotation.y = Math.PI / 4;
+            group.add(p1, p2, p3);
+            root.add(group);
+
+            this.flames.push({
+              tex,
+              group,
+              baseX: sp.x,
+              baseY: sp.y,
+              frame: sp.offset,
+              speed: sp.speed,
+            });
+          });
+        };
+        fireImg.src = this.data.baseUrl + "fogo-sprite-5x5.png";
+
+        // Fumo em spritesheet (5 colunas) a subir pelo beco 3D
+        this.smokes = [];
+        const smokeImg = new Image();
+        smokeImg.onload = () => {
+          const smokeTextures = Array.from({ length: 5 }, (_, idx) => {
+            const t = new T.Texture(smokeImg);
+            t.colorSpace = T.SRGBColorSpace;
+            t.wrapS = T.RepeatWrapping;
+            t.wrapT = T.RepeatWrapping;
+            t.repeat.set(1 / 5, 1);
+            t.offset.set(idx / 5, 0);
+            t.needsUpdate = true;
+            return t;
+          });
+
+          for (let i = 0; i < 16; i++) {
+            const mat = new T.SpriteMaterial({
+              map: smokeTextures[i % 5],
+              transparent: true,
+              depthWrite: false,
+              opacity: 0.35,
+            });
+            const s = new T.Sprite(mat);
+            root.add(s);
+            const item = {
+              s,
+              x0: (Math.random() - 0.5) * 0.55,
+              y0: 0.12 + Math.random() * 0.12,
+              z0: (Math.random() - 0.5) * 0.45,
+              life: 2.6 + Math.random() * 2.2,
+              age: Math.random() * 3,
+              vy: 0.14 + Math.random() * 0.1,
+              size: 0.22 + Math.random() * 0.18,
+              phase: Math.random() * 6.28,
+            };
+            this.smokes.push(item);
+          }
+        };
+        smokeImg.src = this.data.baseUrl + "fumo-sprite.png";
+
+        // Brasas luminosas em suspensão
+        const c = document.createElement("canvas");
+        c.width = c.height = 32;
+        const g = c.getContext("2d");
+        const r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+        r.addColorStop(0, "rgba(255,230,140,1)");
+        r.addColorStop(0.5, "rgba(255,115,20,0.8)");
+        r.addColorStop(1, "rgba(255,60,0,0)");
+        g.fillStyle = r;
+        g.fillRect(0, 0, 32, 32);
+        const emberTex = new T.CanvasTexture(c);
+
+        this.embers = Array.from({ length: 32 }, () => {
+          const mat = new T.SpriteMaterial({
+            map: emberTex,
+            transparent: true,
+            depthWrite: false,
+            blending: T.AdditiveBlending,
+          });
+          const s = new T.Sprite(mat);
+          root.add(s);
+          return {
+            s,
+            x0: (Math.random() - 0.5) * 0.65,
+            y0: 0.05 + Math.random() * 0.2,
+            z0: (Math.random() - 0.5) * 0.5,
+            life: 1.5 + Math.random() * 1.6,
+            age: Math.random() * 2,
+            vy: 0.2 + Math.random() * 0.25,
+            size: 0.015 + Math.random() * 0.02,
+            phase: Math.random() * 6.28,
+          };
+        });
+      },
+      tick(time, dt) {
+        const d = Math.min(dt / 1000, 0.05);
+        windFactor += (1 - windFactor) * Math.min(d * 0.9, 1);
+
+        // Atualiza frames 5x5 do fogo
+        for (const f of this.flames) {
+          f.frame = (f.frame + d * f.speed * (0.85 + windFactor * 0.25)) % 25;
+          const idx = Math.floor(f.frame);
+          const col = idx % 5;
+          const row = Math.floor(idx / 5);
+          f.tex.offset.set(col / 5, 1 - (row + 1) / 5);
+          f.group.rotation.z = (windFactor - 1) * -0.14 + Math.sin(time * 0.008 + f.baseX * 10) * 0.04;
+        }
+
+        // Luz oscilante do fogo
+        if (this.fireLight) {
+          this.fireLight.intensity =
+            1.9 + Math.sin(time * 0.013) * 0.45 + Math.sin(time * 0.031) * 0.25 + (windFactor - 1) * 0.6;
+        }
+
+        // Atualiza fumo
+        for (const sm of this.smokes) {
+          sm.age += d;
+          if (sm.age >= sm.life) sm.age = 0;
+          const t = sm.age / sm.life;
+          sm.s.position.set(
+            sm.x0 + Math.sin(sm.phase + sm.age * 2) * 0.04 + (windFactor - 1) * 0.18 * sm.age,
+            sm.y0 + sm.vy * sm.age,
+            sm.z0,
+          );
+          const sz = sm.size * (0.7 + t * 1.3);
+          sm.s.scale.set(sz, sz * 1.3, 1);
+          sm.s.material.opacity = Math.sin(Math.PI * t) * 0.42;
+        }
+
+        // Atualiza brasas
+        for (const em of this.embers) {
+          em.age += d;
+          if (em.age >= em.life) em.age = 0;
+          const t = em.age / em.life;
+          em.s.position.set(
+            em.x0 + Math.sin(em.phase + em.age * 4) * 0.035 + (windFactor - 1) * 0.25 * em.age,
+            em.y0 + em.vy * em.age,
+            em.z0 + Math.cos(em.phase + em.age * 3) * 0.03,
+          );
+          em.s.scale.set(em.size, em.size, 1);
+          em.s.material.opacity = (1 - t) * (0.65 + 0.35 * Math.sin(em.age * 25));
+        }
+      },
+    });
   }
 
   /* ---------- ÁUDIO SINTETIZADO (Web Audio API) ---------- */
@@ -123,7 +325,6 @@ window.ARApp = (function () {
       lfo.start();
 
       if (mode === "fire") {
-        // Rumor grave de fogo + estalidos de brasas
         const fireSrc = ctx.createBufferSource();
         fireSrc.buffer = noiseBuf;
         fireSrc.loop = true;
@@ -155,7 +356,6 @@ window.ARApp = (function () {
           b.start(t, Math.random(), dur);
         }, 90);
       } else {
-        // Experiência B: ambiente contemplativo com ressonância harmónica suave + partículas sonoras
         const padGain = (state.padGain = ctx.createGain());
         padGain.gain.value = 0.08;
         const lp = ctx.createBiquadFilter();
@@ -214,6 +414,7 @@ window.ARApp = (function () {
     }
 
     function gust() {
+      windFactor = 3.2;
       if (!state.ctx || !state.windGain) return;
       const t = state.ctx.currentTime;
       state.windGain.gain.setTargetAtTime(0.45, t, 0.08);
@@ -364,7 +565,7 @@ window.ARApp = (function () {
           const sys = currentScene.systems && currentScene.systems["mindar-image-system"];
           if (sys && typeof sys.stop === "function") sys.stop();
         } catch {
-          // ignora erros ao parar uma cena já removida
+          // ignora erros ao parar cena já removida
         }
         currentScene = null;
       }
@@ -392,7 +593,7 @@ window.ARApp = (function () {
       stop();
       const texts = {
         FILE_PROTOCOL:
-          "Abriste o ficheiro diretamente do Explorador (file://). Para a câmara e a AR funcionarem, abre a pasta portfolio-final no VS Code e clica em «Go Live» (Live Server), ou usa o link HTTPS do GitHub Pages.",
+          "Abriste o ficheiro diretamente do Explorador (file://). Para a câmara e a AR funcionarem, abre a pasta no VS Code e clica em «Go Live» (Live Server), ou usa o link HTTPS do GitHub Pages.",
         HTTPS:
           "A câmara exige uma ligação segura (HTTPS no GitHub Pages ou localhost no Live Server). Podes testar já com «Ver sem câmara».",
         SEMCAMARA:
@@ -421,7 +622,7 @@ window.ARApp = (function () {
       if (msg) delete msg.dataset.state;
       if (startBtn) startBtn.disabled = true;
       if (fallbackBtn) fallbackBtn.disabled = true;
-      if (msg) msg.textContent = "A preparar experiência…";
+      if (msg) msg.textContent = "A preparar experiência 3D…";
 
       const tStart = performance.now();
 
@@ -465,7 +666,7 @@ window.ARApp = (function () {
           setStatus(
             "loading",
             "A iniciar",
-            "A pedir acesso à câmara e a carregar o marcador MindAR…",
+            "A pedir acesso à câmara e a carregar o modelo 3D + marcador MindAR…",
           );
 
           const targetEl = mount.querySelector("#alvo");
@@ -538,7 +739,6 @@ window.ARApp = (function () {
       });
     }
 
-    // Verificação automática de vídeo de demonstração
     const demoVideo = $("demo-video");
     const demoEmpty = $("demo-empty");
     if (demoVideo && config.demoVideoUrl) {

@@ -6,7 +6,7 @@
     <title>Experiência B — AR no Ecrã (Telemóvel) — Catarina Pereira Fotografia</title>
     <meta
       name="description"
-      content="Experiência B de Realidade Aumentada: aponta o telemóvel ao ecrã do portefólio para revelar camadas de processo, luz e som."
+      content="Experiência B de Realidade Aumentada: aponta o telemóvel ao ecrã do portefólio para revelar o modelo 3D, os bastidores, o fogo e o som."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,8 +47,8 @@
         <h1 class="reveal">Experiência B — O Telemóvel sobre o Ecrã</h1>
         <p class="lead reveal">
           Traz o telemóvel para dentro do portefólio: o ecrã do computador é a montra e a câmara do
-          telemóvel revela o que lá não cabe — os bastidores, as camadas em profundidade 3D e o som
-          do lugar.
+          telemóvel revela o que lá não cabe — o modelo 3D da ruína, as camadas de bastidores, o fogo
+          e o som do lugar.
         </p>
 
         <!-- ECRÃ DE ENTRADA ANTES DE PEDIR A CÂMARA -->
@@ -62,7 +62,7 @@
           </p>
           <div class="ar-actions">
             <button class="btn" id="ar-start" type="button">Iniciar experiência (Telemóvel)</button>
-            <button class="btn ghost" id="ar-fallback" type="button">Ver sem câmara</button>
+            <button class="btn ghost" id="ar-fallback" type="button">Ver sem câmara (3D)</button>
           </div>
         </section>
 
@@ -80,7 +80,7 @@
           <button class="btn ghost" id="ar-reset" type="button" hidden>Reiniciar</button>
         </div>
 
-        <!-- PALCO AR (MindAR + A-Frame) -->
+        <!-- PALCO AR (MindAR + A-Frame 3D) -->
         <div id="ar-stage" class="stage" hidden>
           <div id="ar-scene-mount"></div>
           <div class="ar-hud">
@@ -91,8 +91,8 @@
             <div id="ar-reticle" class="ar-reticle" aria-hidden="true"></div>
             <div id="ar-layers" class="ar-layers" hidden>
               <button type="button" class="on" data-layer="all">Todas as camadas</button>
-              <button type="button" data-layer="making">Bastidores e ficha</button>
-              <button type="button" data-layer="atmos">Atmosfera 3D</button>
+              <button type="button" data-layer="making">Modelo 3D e Bastidores</button>
+              <button type="button" data-layer="atmos">Fogo e Atmosfera 3D</button>
             </div>
           </div>
         </div>
@@ -133,9 +133,9 @@
             de luz.
           </li>
           <li>
-            Quando o estado mudar para <strong>«Encontrado»</strong>, inclina ligeiramente o telemóvel
-            para sentir a profundidade 3D e usa os botões no canto inferior para alternar entre
-            <strong>Bastidores</strong> e <strong>Atmosfera 3D</strong>.
+            Quando o estado mudar para <strong>«Encontrado»</strong>, desloca ligeiramente o
+            telemóvel para ver o modelo 3D sair do ecrã e usa os botões no fundo para alternar entre
+            <strong>Modelo 3D e Bastidores</strong> e <strong>Fogo e Atmosfera 3D</strong>.
           </li>
         </ol>
 
@@ -160,10 +160,10 @@
           <h3>O que é que isto ganha por estar ancorado neste objeto, que não ganharia num vídeo?</h3>
           <p>
             Aqui o objeto físico é o próprio ecrã do computador onde o portefólio vive como montra
-            visual limpa e silenciosa. Ao apontar o telemóvel, o visitante desbloqueia uma segunda
-            camada espacial e sonora que não caberia na página sem quebrar o minimalismo editorial:
-            as notas de campo, o processo fotográfico e a profundidade em 3D descolam-se literalmente
-            do ecrã consoante o ângulo do telemóvel.
+            visual limpa e silenciosa. Ao apontar o telemóvel, o visitante desbloqueia o que não
+            cabe na página bidimensional: o modelo 3D volumétrico da ruína de Albergaria-a-Velha, as
+            notas de bastidores em profundidade espacial, as chamas 3D e o som contemplativo que
+            respondem ao ângulo real do telemóvel face ao ecrã.
           </p>
         </div>
 
@@ -171,21 +171,22 @@
           <article class="tech-card">
             <h3>Processo de desenvolvimento</h3>
             <p>
-              Para diferenciar da Experiência A (focada na materialidade do fogo sobre o papel), a
-              Experiência B constrói um diorama espacial em três planos de profundidade (Z = 0.04 a
-              0.28): painéis editoriais de bastidores gerados dinamicamente por CanvasTexture, um
-              prisma central em rotação que representa luz e memória, e partículas de cinza em
-              suspensão acompanhadas por uma paisagem sonora contemplativa em Web Audio API.
+              Para cumprir a proposta de revelar «o processo, o modelo 3D e o som» sobre o ecrã do
+              portefólio, foi convertido o modelo 3D da ruína gerado no Tripo para <code>.glb</code>
+              otimizado no Blender, combinado com o spritesheet 5×5 de fogo em planos cruzados 3D,
+              fumo em spritesheet e dois painéis editoriais gerados por <code>CanvasTexture</code> em
+              planos Z distintos, com alternância interativa de camadas no telemóvel.
             </p>
           </article>
           <article class="tech-card">
             <h3>Ficha técnica</h3>
             <ul class="tech-list">
               <li><strong>Motor AR:</strong> MindAR 1.2.5 (Image Tracking) + A-Frame 1.5.0</li>
+              <li><strong>Modelo 3D:</strong> <code>assets/models/ruina-o-que-fica.glb</code> (1,94 MB · 45k faces)</li>
+              <li><strong>Spritesheets:</strong> <code>fogo-sprite-5x5.png</code> + <code>fumo-sprite.png</code></li>
               <li><strong>Câmara alvo:</strong> Câmara traseira do telemóvel</li>
-              <li><strong>Alvo no ecrã:</strong> Fotografia principal do portefólio («O Que Fica»)</li>
               <li><strong>Ficheiro de alvo:</strong> <code>ar-ecra/alvo/targets.mind</code> (2953×1969)</li>
-              <li><strong>Camadas 3D:</strong> 2 painéis informativos · prisma interativo · 60 partículas</li>
+              <li><strong>Camadas interativas:</strong> Todas · Modelo 3D e Bastidores · Fogo e Atmosfera 3D</li>
               <li><strong>Estados tratados:</strong> À procura · Encontrado · Perdido · Sem câmara</li>
             </ul>
           </article>
@@ -244,7 +245,7 @@
     <script>
       (function () {
         const ALVO = "./alvo/targets.mind";
-        const FOTO = "./alvo/alvo-ecra.jpg";
+        const MODELO = "../assets/models/ruina-o-que-fica.glb";
         const PROPORCAO = 1467 / 2200;
         let pulseBoost = 0;
 
@@ -257,39 +258,27 @@
             },
             init() {
               const T = AFRAME.THREE;
-
               this.grupoBastidores = new T.Group();
               this.grupoAtmosfera = new T.Group();
               this.el.object3D.add(this.grupoBastidores);
               this.el.object3D.add(this.grupoAtmosfera);
 
-              // Moldura fina de profundidade sobre o ecrã
-              const borderGeo = new T.EdgesGeometry(new T.PlaneGeometry(1.02, PROPORCAO + 0.02));
-              const borderMat = new T.LineBasicMaterial({
-                color: 0xf3f0e8,
-                transparent: true,
-                opacity: 0.75,
-              });
-              const border = new T.LineSegments(borderGeo, borderMat);
-              border.position.set(0, 0, 0.025);
-              this.grupoBastidores.add(border);
-
-              // Painel 1: Bastidores & Ficha fotográfica
+              // Painel 1: Bastidores & Ficha fotográfica (acima do modelo 3D)
               const tex1 = ARApp.makeCardTexture(
                 T,
                 [
                   "BASTIDORES · O QUE FICA",
                   "Albergaria-a-Velha · Pós-incêndio",
+                  "Modelo 3D Tripo reconstruído a partir da fotografia",
                   "Registo P&B de alto contraste · Luz natural difusa",
-                  "Presença humana entre ruínas e reconstrução",
                 ],
-                { width: 760, height: 230, bg: "rgba(38,55,71,0.92)", border: "#f3f0e8" },
+                { width: 780, height: 230, bg: "rgba(38,55,71,0.92)", border: "#f3f0e8" },
               );
               const card1 = new T.Mesh(
-                new T.PlaneGeometry(0.68, 0.21),
+                new T.PlaneGeometry(0.72, 0.21),
                 new T.MeshBasicMaterial({ map: tex1, transparent: true }),
               );
-              card1.position.set(-0.22, PROPORCAO / 2 + 0.14, 0.12);
+              card1.position.set(-0.2, PROPORCAO / 2 + 0.28, 0.35);
               this.grupoBastidores.add(card1);
 
               // Painel 2: O que o ecrã não mostra
@@ -297,68 +286,32 @@
                 T,
                 [
                   "O QUE NÃO CABE NO ECRÃ",
-                  "O papel guarda o instante; a câmara abre o espaço",
-                  "Toca no ecrã para pulsar a luz e o vento",
+                  "O ecrã mostra a foto; o telemóvel abre o espaço 3D",
+                  "Toca no ecrã para pulsar o fogo e o vento",
                 ],
-                { width: 720, height: 195, bg: "rgba(23,25,27,0.90)", border: "#a7b0b8" },
+                { width: 740, height: 195, bg: "rgba(23,25,27,0.90)", border: "#a7b0b8" },
               );
               const card2 = new T.Mesh(
-                new T.PlaneGeometry(0.64, 0.175),
+                new T.PlaneGeometry(0.68, 0.18),
                 new T.MeshBasicMaterial({ map: tex2, transparent: true }),
               );
-              card2.position.set(0.2, -PROPORCAO / 2 - 0.12, 0.18);
+              card2.position.set(0.22, -PROPORCAO / 2 - 0.14, 0.42);
               this.grupoBastidores.add(card2);
 
-              // Prisma 3D de luz e brasa
-              const prismGeo = new T.OctahedronGeometry(0.095, 0);
+              // Prisma 3D de luz no topo do espaço
+              const prismGeo = new T.OctahedronGeometry(0.08, 0);
               const prismWire = new T.LineSegments(
                 new T.EdgesGeometry(prismGeo),
                 new T.LineBasicMaterial({ color: 0xf3f0e8, transparent: true, opacity: 0.9 }),
               );
               const core = new T.Mesh(
-                new T.OctahedronGeometry(0.045, 0),
+                new T.OctahedronGeometry(0.038, 0),
                 new T.MeshBasicMaterial({ color: 0xff9a3c, transparent: true, opacity: 0.88 }),
               );
               this.prisma = new T.Group();
-              this.prisma.add(prismWire);
-              this.prisma.add(core);
-              this.prisma.position.set(0, 0.04, 0.24);
+              this.prisma.add(prismWire, core);
+              this.prisma.position.set(0.38, PROPORCAO / 2 + 0.22, 0.42);
               this.grupoAtmosfera.add(this.prisma);
-
-              // Partículas de cinza e luz em profundidade
-              const c = document.createElement("canvas");
-              c.width = c.height = 64;
-              const g = c.getContext("2d");
-              const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-              r.addColorStop(0, "rgba(255,205,130,0.95)");
-              r.addColorStop(0.5, "rgba(243,240,232,0.45)");
-              r.addColorStop(1, "rgba(243,240,232,0)");
-              g.fillStyle = r;
-              g.fillRect(0, 0, 64, 64);
-              const moteTex = new T.CanvasTexture(c);
-
-              this.motes = Array.from({ length: 60 }, (_, i) => {
-                const mat = new T.SpriteMaterial({
-                  map: moteTex,
-                  transparent: true,
-                  depthWrite: false,
-                  blending: T.AdditiveBlending,
-                });
-                const s = new T.Sprite(mat);
-                this.grupoAtmosfera.add(s);
-                const m = {
-                  s,
-                  x0: (Math.random() - 0.5) * 1.1,
-                  y0: (Math.random() - 0.5) * PROPORCAO,
-                  z0: 0.04 + Math.random() * 0.24,
-                  vy: 0.04 + Math.random() * 0.08,
-                  fase: i * 0.4 + Math.random() * 3,
-                  tam: 0.015 + Math.random() * 0.025,
-                };
-                s.position.set(m.x0, m.y0, m.z0);
-                s.scale.set(m.tam, m.tam, 1);
-                return m;
-              });
             },
             update() {
               const m = this.data.modo;
@@ -372,22 +325,11 @@
             tick(tempo, dt) {
               const d = Math.min(dt / 1000, 0.05);
               pulseBoost = Math.max(0, pulseBoost - d * 1.6);
-
               if (this.prisma) {
                 this.prisma.rotation.y += d * (0.9 + pulseBoost * 2.5);
                 this.prisma.rotation.x = Math.sin(tempo * 0.0012) * 0.25;
                 const sc = 1 + pulseBoost * 0.45;
                 this.prisma.scale.set(sc, sc, sc);
-              }
-              if (this.motes) {
-                for (const m of this.motes) {
-                  m.s.position.y += m.vy * d * (1 + pulseBoost * 2);
-                  m.s.position.x = m.x0 + Math.sin(tempo * 0.0015 + m.fase) * 0.035;
-                  if (m.s.position.y > PROPORCAO / 2 + 0.15) {
-                    m.s.position.y = -PROPORCAO / 2 - 0.05;
-                  }
-                  m.s.material.opacity = 0.45 + 0.35 * Math.sin(tempo * 0.003 + m.fase);
-                }
               }
             },
           });
@@ -400,15 +342,19 @@
           hasLayers: true,
           registerComponents,
           searchingMessage: "À procura do ecrã — aponta o telemóvel à fotografia do portefólio.",
-          foundMessage: "Alvo no ecrã reconhecido! Inclina o telemóvel para explorar as camadas 3D.",
+          foundMessage: "Alvo no ecrã reconhecido! Explora o modelo 3D, o fogo e os bastidores.",
           lostMessage: "Alvo perdido — volta a apontar a câmara do telemóvel ao ecrã.",
-          fallbackMessage: "Modo sem câmara: arrasta para explorar as camadas espaciais em 3D.",
+          fallbackMessage: "Modo sem câmara (3D): arrasta para explorar a ruína, o fogo e os painéis.",
           onInteract: () => {
             pulseBoost = 1;
           },
           onLayerChange: (scene, layer) => {
             const el = scene.querySelector("[camadas-invisiveis]");
             if (el) el.setAttribute("camadas-invisiveis", "modo", layer);
+            const modelEl = scene.querySelector("#camada-modelo");
+            const fireEl = scene.querySelector("#camada-fogo");
+            if (modelEl) modelEl.setAttribute("visible", layer === "all" || layer === "making");
+            if (fireEl) fireEl.setAttribute("visible", layer === "all" || layer === "atmos");
           },
           buildCameraScene: () => `
             <a-scene
@@ -418,8 +364,24 @@
               renderer="colorManagement: true; physicallyCorrectLights: true"
               vr-mode-ui="enabled: false"
               device-orientation-permission-ui="enabled: false">
+              <a-assets>
+                <a-asset-item id="ruina-glb" src="${MODELO}"></a-asset-item>
+              </a-assets>
+              <a-light type="ambient" color="#d9e2ec" intensity="1.05"></a-light>
+              <a-light type="directional" position="1.2 2 2.2" color="#fff6eb" intensity="1.15"></a-light>
               <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
               <a-entity id="alvo" mindar-image-target="targetIndex: 0">
+                <a-gltf-model
+                  id="camada-modelo"
+                  src="#ruina-glb"
+                  position="0 -0.34 0.36"
+                  scale="0.94 0.94 0.94">
+                </a-gltf-model>
+                <a-entity
+                  id="camada-fogo"
+                  position="0 -0.34 0.36"
+                  fogo-3d="baseUrl: ../assets/textures/; scale: 0.94">
+                </a-entity>
                 <a-entity camadas-invisiveis="modo: all"></a-entity>
               </a-entity>
             </a-scene>`,
@@ -427,13 +389,33 @@
             <a-scene
               embedded
               vr-mode-ui="enabled: false"
-              renderer="colorManagement: true"
+              color-space="sRGB"
+              renderer="colorManagement: true; physicallyCorrectLights: true"
               background="color: #17191B">
-              <a-entity position="0 0 1.05">
+              <a-assets>
+                <a-asset-item id="ruina-glb" src="${MODELO}"></a-asset-item>
+              </a-assets>
+              <a-light type="ambient" color="#d9e2ec" intensity="1.1"></a-light>
+              <a-light type="directional" position="1.5 2 2.5" color="#fff6eb" intensity="1.2"></a-light>
+              <a-entity position="0 0.08 1.38">
                 <a-camera position="0 0 0" look-controls="touchEnabled: true"></a-camera>
               </a-entity>
-              <a-image src="${FOTO}" width="1" height="${PROPORCAO}"></a-image>
-              <a-entity camadas-invisiveis="modo: all"></a-entity>
+              <a-entity
+                position="0 -0.1 0"
+                animation="property: rotation; from: 0 -14 0; to: 0 14 0; dur: 9000; dir: alternate; loop: true; easing: easeInOutSine">
+                <a-gltf-model
+                  id="camada-modelo"
+                  src="#ruina-glb"
+                  position="0 -0.34 0"
+                  scale="1.05 1.05 1.05">
+                </a-gltf-model>
+                <a-entity
+                  id="camada-fogo"
+                  position="0 -0.34 0"
+                  fogo-3d="baseUrl: ../assets/textures/; scale: 1.05">
+                </a-entity>
+                <a-entity camadas-invisiveis="modo: all"></a-entity>
+              </a-entity>
             </a-scene>`,
         });
       })();

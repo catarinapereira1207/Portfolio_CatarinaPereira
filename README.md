@@ -30,7 +30,7 @@ portfolio/
 │   ├── portfolio.html          # Galeria filtrável por categoria
 │   ├── about.html              # Sobre mim e percurso
 │   ├── contact.html            # Formulário e mapa
-│   └── projects/               # Páginas de projeto (O Que Fica, Ecos do Silêncio, Vestígios de Luz)
+│   └── projects/               # Páginas de projeto (O Que Fica, Ecos do Silêncio, Vestígios de Luz, Hábitos do Passado)
 ├── css/                        # style.css e responsive.css
 ├── js/                         # main.js, portfolio.js e ar-common.js
 ├── lib/                        # Notas sobre A-Frame 1.5.0 e MindAR 1.2.5

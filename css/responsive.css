@@ -27,6 +27,7 @@
     min-height: 50vh;
   }
   .grid,
+  .grid.four,
   .grid.masonry {
     grid-template-columns: 1fr 1fr;
   }
@@ -44,6 +45,7 @@
 }
 @media (max-width: 560px) {
   .grid,
+  .grid.four,
   .grid.masonry {
     grid-template-columns: 1fr;
   }

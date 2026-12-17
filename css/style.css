@@ -250,6 +250,9 @@ nav a[aria-current] {
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
+.grid.four {
+  grid-template-columns: repeat(4, 1fr);
+}
 .card {
   text-decoration: none;
 }

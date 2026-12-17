@@ -281,6 +281,7 @@ window.ARApp = (function () {
     };
 
     function start() {
+      if (mode === "none") return;
       if (state.ctx) {
         if (state.ctx.state === "suspended") state.ctx.resume().catch(() => {});
         return;
@@ -702,7 +703,7 @@ window.ARApp = (function () {
 
         if (layerBar && config.hasLayers) layerBar.hidden = false;
         if (resetBtn) resetBtn.hidden = false;
-        if (soundBtn) soundBtn.hidden = false;
+        if (soundBtn && config.audioMode !== "none") soundBtn.hidden = false;
       } catch (err) {
         fail(err.message);
       }

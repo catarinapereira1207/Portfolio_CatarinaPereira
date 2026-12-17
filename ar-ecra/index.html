@@ -6,7 +6,7 @@
     <title>Experiência B — AR no Ecrã (Telemóvel) — Catarina Pereira Fotografia</title>
     <meta
       name="description"
-      content="Experiência B de Realidade Aumentada: aponta o telemóvel ao ecrã do portefólio para revelar o modelo 3D, os bastidores, o fogo e o som."
+      content="Experiência B de Realidade Aumentada: aponta o telemóvel ao ecrã do portefólio («Hábitos do Passado») para revelar o lavadouro comunitário em 3D e os bastidores."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,9 +46,9 @@
         <p><a class="link" href="../pages/ar.html">← Voltar às experiências de AR</a></p>
         <h1 class="reveal">Experiência B — O Telemóvel sobre o Ecrã</h1>
         <p class="lead reveal">
-          Traz o telemóvel para dentro do portefólio: o ecrã do computador é a montra e a câmara do
-          telemóvel revela o que lá não cabe — o modelo 3D da ruína, as camadas de bastidores, o fogo
-          e o som do lugar.
+          Traz o telemóvel para dentro do portefólio: o ecrã do computador mostra a fotografia de
+          «Hábitos do Passado» e a câmara do telemóvel revela o lavadouro comunitário completo em 3D,
+          com água, bastidores e profundidade espacial.
         </p>
 
         <!-- ECRÃ DE ENTRADA ANTES DE PEDIR A CÂMARA -->
@@ -56,9 +56,8 @@
           <h2 id="entry-title">Abrir com a câmara do telemóvel</h2>
           <p>
             Esta experiência usa a <strong>câmara traseira do telemóvel</strong> para reconhecer a
-            fotografia principal de «O Que Fica» exibida no ecrã do computador (na página inicial do
-            portefólio, na página do projeto ou na imagem abaixo). Tudo funciona localmente no
-            navegador.
+            fotografia de «Hábitos do Passado» exibida no ecrã do computador (na página do projeto ou
+            na imagem abaixo). Tudo corre localmente no navegador.
           </p>
           <div class="ar-actions">
             <button class="btn" id="ar-start" type="button">Iniciar experiência (Telemóvel)</button>
@@ -70,8 +69,8 @@
         <div class="ar-status-row">
           <span id="ar-state-badge" class="ar-badge" data-state="loading">Em espera</span>
           <p id="ar-msg" role="status" class="msg">
-            Abre o portefólio no computador, toca em «Iniciar experiência» e aponta o telemóvel ao
-            ecrã.
+            Abre o projeto «Hábitos do Passado» no computador, toca em «Iniciar experiência» e aponta
+            o telemóvel ao ecrã.
           </p>
         </div>
 
@@ -92,7 +91,7 @@
             <div id="ar-layers" class="ar-layers" hidden>
               <button type="button" class="on" data-layer="all">Todas as camadas</button>
               <button type="button" data-layer="making">Modelo 3D e Bastidores</button>
-              <button type="button" data-layer="atmos">Fogo e Atmosfera 3D</button>
+              <button type="button" data-layer="atmos">Gotículas e Atmosfera</button>
             </div>
           </div>
         </div>
@@ -102,18 +101,24 @@
         <figure class="alvo reveal">
           <img
             src="./alvo/alvo-ecra.jpg"
-            alt="Fotografia exibida no ecrã do portefólio — alvo da Experiência B"
+            alt="Fotografia de «Hábitos do Passado» exibida no ecrã — alvo da Experiência B"
           />
           <figcaption>
-            Esta mesma fotografia aparece em destaque na <a class="link" href="../index.html">Página Inicial</a> e em
-            <a class="link" href="../pages/projects/o-que-fica.html">O Que Fica</a>. Abre o
-            portefólio no computador e aponta o telemóvel ao ecrã mantendo a imagem bem enquadrada.
+            Esta fotografia faz parte do projeto
+            <a class="link" href="../pages/projects/habitos-do-passado.html">Hábitos do Passado</a>.
+            Abre-a no ecrã do computador e aponta o telemóvel mantendo a imagem bem enquadrada e sem
+            reflexos.
           </figcaption>
           <div class="target-actions">
-            <a class="btn ghost" href="../index.html" target="_blank" rel="noopener">
-              Abrir página inicial num novo separador
+            <a
+              class="btn ghost"
+              href="../pages/projects/habitos-do-passado.html"
+              target="_blank"
+              rel="noopener"
+            >
+              Abrir «Hábitos do Passado» num novo separador
             </a>
-            <a class="btn ghost" href="./alvo/alvo-ecra.jpg" download="alvo-ecra-o-que-fica.jpg">
+            <a class="btn ghost" href="./alvo/alvo-ecra.jpg" download="alvo-ecra-habitos.jpg">
               Descarregar imagem-alvo (JPG)
             </a>
             <a class="btn ghost" href="./alvo/targets.mind" download="targets.mind">
@@ -125,8 +130,12 @@
         <!-- INSTRUÇÕES DE USO -->
         <h2 class="reveal">Instruções de uso</h2>
         <ol class="steps reveal">
-          <li>No <strong>computador</strong>, abre o portefólio (página inicial ou projeto «O Que Fica»).</li>
-          <li>No <strong>telemóvel</strong>, abre esta página (em HTTPS no GitHub Pages) e ativa o som.</li>
+          <li>
+            No <strong>computador</strong>, abre o portefólio na página do projeto
+            <a class="link" href="../pages/projects/habitos-do-passado.html">«Hábitos do Passado»</a>
+            (ou nesta secção).
+          </li>
+          <li>No <strong>telemóvel</strong>, abre esta página em HTTPS no GitHub Pages.</li>
           <li>Toca em <strong>«Iniciar experiência (Telemóvel)»</strong> e permite o acesso à câmara.</li>
           <li>
             Aponta a câmara traseira para a fotografia no ecrã do computador, evitando reflexos fortes
@@ -134,8 +143,8 @@
           </li>
           <li>
             Quando o estado mudar para <strong>«Encontrado»</strong>, desloca ligeiramente o
-            telemóvel para ver o modelo 3D sair do ecrã e usa os botões no fundo para alternar entre
-            <strong>Modelo 3D e Bastidores</strong> e <strong>Fogo e Atmosfera 3D</strong>.
+            telemóvel para explorar o lavadouro em 3D e usa os botões no fundo para alternar entre
+            <strong>Modelo 3D e Bastidores</strong> e <strong>Gotículas e Atmosfera</strong>.
           </li>
         </ol>
 
@@ -160,10 +169,10 @@
           <h3>O que é que isto ganha por estar ancorado neste objeto, que não ganharia num vídeo?</h3>
           <p>
             Aqui o objeto físico é o próprio ecrã do computador onde o portefólio vive como montra
-            visual limpa e silenciosa. Ao apontar o telemóvel, o visitante desbloqueia o que não
-            cabe na página bidimensional: o modelo 3D volumétrico da ruína de Albergaria-a-Velha, as
-            notas de bastidores em profundidade espacial, as chamas 3D e o som contemplativo que
-            respondem ao ângulo real do telemóvel face ao ecrã.
+            fotográfica limpa. Ao apontar o telemóvel para a fotografia fixa do lavadouro, o
+            visitante desbloqueia o espaço completo que ficou fora do enquadramento da câmara: o
+            tanque de água, a pedra de esfregar, o telheiro de madeira e a figura em 3D que se
+            podem observar de vários ângulos sem poluir a página do site.
           </p>
         </div>
 
@@ -171,22 +180,23 @@
           <article class="tech-card">
             <h3>Processo de desenvolvimento</h3>
             <p>
-              Para cumprir a proposta de revelar «o processo, o modelo 3D e o som» sobre o ecrã do
-              portefólio, foi convertido o modelo 3D da ruína gerado no Tripo para <code>.glb</code>
-              otimizado no Blender, combinado com o spritesheet 5×5 de fogo em planos cruzados 3D,
-              fumo em spritesheet e dois painéis editoriais gerados por <code>CanvasTexture</code> em
-              planos Z distintos, com alternância interativa de camadas no telemóvel.
+              A partir da fotografia de «Hábitos do Passado», gerou-se a figura principal com a bacia
+              e o lençol via Tripo 3D (4,92M faces no FBX original). No Blender 5.2 reduziu-se a
+              malha para 45 000 faces e modelou-se todo o ambiente do lavadouro comunitário (tanque
+              com água ondulada, pedra de esfregar, balde, sabão, murete, pilares e telheiro em
+              madeira) exportado em <code>.glb</code> leve (4,17 MB), acompanhado por gotículas de
+              água em 3D e painéis de bastidores.
             </p>
           </article>
           <article class="tech-card">
             <h3>Ficha técnica</h3>
             <ul class="tech-list">
               <li><strong>Motor AR:</strong> MindAR 1.2.5 (Image Tracking) + A-Frame 1.5.0</li>
-              <li><strong>Modelo 3D:</strong> <code>assets/models/ruina-o-que-fica.glb</code> (1,94 MB · 45k faces)</li>
-              <li><strong>Spritesheets:</strong> <code>fogo-sprite-5x5.png</code> + <code>fumo-sprite.png</code></li>
+              <li><strong>Modelo 3D:</strong> <code>assets/models/habitos-do-passado.glb</code> (4,17 MB · Tripo + Blender)</li>
               <li><strong>Câmara alvo:</strong> Câmara traseira do telemóvel</li>
-              <li><strong>Ficheiro de alvo:</strong> <code>ar-ecra/alvo/targets.mind</code> (2953×1969)</li>
-              <li><strong>Camadas interativas:</strong> Todas · Modelo 3D e Bastidores · Fogo e Atmosfera 3D</li>
+              <li><strong>Alvo no ecrã:</strong> Fotografia 4 de «Hábitos do Passado» (2000×1334 px)</li>
+              <li><strong>Ficheiro de alvo:</strong> <code>ar-ecra/alvo/targets.mind</code></li>
+              <li><strong>Camadas interativas:</strong> Todas · Modelo 3D e Bastidores · Gotículas e Atmosfera</li>
               <li><strong>Estados tratados:</strong> À procura · Encontrado · Perdido · Sem câmara</li>
             </ul>
           </article>
@@ -245,94 +255,117 @@
     <script>
       (function () {
         const ALVO = "./alvo/targets.mind";
-        const MODELO = "../assets/models/ruina-o-que-fica.glb";
-        const PROPORCAO = 1467 / 2200;
+        const MODELO = "../assets/models/habitos-do-passado.glb";
+        const PROPORCAO = 1334 / 2000;
         let pulseBoost = 0;
 
         function registerComponents() {
-          if (AFRAME.components["camadas-invisiveis"]) return;
+          if (!AFRAME.components["camadas-habitos"]) {
+            AFRAME.registerComponent("camadas-habitos", {
+              schema: {
+                modo: { type: "string", default: "all" },
+              },
+              init() {
+                const T = AFRAME.THREE;
+                this.grupoBastidores = new T.Group();
+                this.el.object3D.add(this.grupoBastidores);
 
-          AFRAME.registerComponent("camadas-invisiveis", {
-            schema: {
-              modo: { type: "string", default: "all" },
-            },
-            init() {
-              const T = AFRAME.THREE;
-              this.grupoBastidores = new T.Group();
-              this.grupoAtmosfera = new T.Group();
-              this.el.object3D.add(this.grupoBastidores);
-              this.el.object3D.add(this.grupoAtmosfera);
+                const tex1 = ARApp.makeCardTexture(
+                  T,
+                  [
+                    "BASTIDORES · HÁBITOS DO PASSADO",
+                    "Lavadouro comunitário · Fotografia documental",
+                    "Modelo Tripo + ambiente modelado no Blender 3D",
+                    "A rotina da água, do sabão e da pedra viva",
+                  ],
+                  { width: 780, height: 230, bg: "rgba(38,55,71,0.92)", border: "#f3f0e8" },
+                );
+                const card1 = new T.Mesh(
+                  new T.PlaneGeometry(0.74, 0.215),
+                  new T.MeshBasicMaterial({ map: tex1, transparent: true }),
+                );
+                card1.position.set(-0.22, PROPORCAO / 2 + 0.34, 0.34);
+                this.grupoBastidores.add(card1);
 
-              // Painel 1: Bastidores & Ficha fotográfica (acima do modelo 3D)
-              const tex1 = ARApp.makeCardTexture(
-                T,
-                [
-                  "BASTIDORES · O QUE FICA",
-                  "Albergaria-a-Velha · Pós-incêndio",
-                  "Modelo 3D Tripo reconstruído a partir da fotografia",
-                  "Registo P&B de alto contraste · Luz natural difusa",
-                ],
-                { width: 780, height: 230, bg: "rgba(38,55,71,0.92)", border: "#f3f0e8" },
-              );
-              const card1 = new T.Mesh(
-                new T.PlaneGeometry(0.72, 0.21),
-                new T.MeshBasicMaterial({ map: tex1, transparent: true }),
-              );
-              card1.position.set(-0.2, PROPORCAO / 2 + 0.28, 0.35);
-              this.grupoBastidores.add(card1);
+                const tex2 = ARApp.makeCardTexture(
+                  T,
+                  [
+                    "O QUE NÃO CABE NO ECRÃ",
+                    "A foto capta o instante; o 3D reconstrói o lavadouro",
+                    "Toca no ecrã para agitar os salpicos de água",
+                  ],
+                  { width: 740, height: 195, bg: "rgba(23,25,27,0.90)", border: "#a7b0b8" },
+                );
+                const card2 = new T.Mesh(
+                  new T.PlaneGeometry(0.68, 0.18),
+                  new T.MeshBasicMaterial({ map: tex2, transparent: true }),
+                );
+                card2.position.set(0.22, -PROPORCAO / 2 - 0.12, 0.42);
+                this.grupoBastidores.add(card2);
+              },
+              update() {
+                const m = this.data.modo;
+                if (this.grupoBastidores) {
+                  this.grupoBastidores.visible = m === "all" || m === "making";
+                }
+              },
+            });
+          }
 
-              // Painel 2: O que o ecrã não mostra
-              const tex2 = ARApp.makeCardTexture(
-                T,
-                [
-                  "O QUE NÃO CABE NO ECRÃ",
-                  "O ecrã mostra a foto; o telemóvel abre o espaço 3D",
-                  "Toca no ecrã para pulsar o fogo e o vento",
-                ],
-                { width: 740, height: 195, bg: "rgba(23,25,27,0.90)", border: "#a7b0b8" },
-              );
-              const card2 = new T.Mesh(
-                new T.PlaneGeometry(0.68, 0.18),
-                new T.MeshBasicMaterial({ map: tex2, transparent: true }),
-              );
-              card2.position.set(0.22, -PROPORCAO / 2 - 0.14, 0.42);
-              this.grupoBastidores.add(card2);
+          if (!AFRAME.components["agua-gotas"]) {
+            AFRAME.registerComponent("agua-gotas", {
+              init() {
+                const T = AFRAME.THREE;
+                const c = document.createElement("canvas");
+                c.width = c.height = 48;
+                const g = c.getContext("2d");
+                const r = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+                r.addColorStop(0, "rgba(225,245,255,0.95)");
+                r.addColorStop(0.5, "rgba(140,205,235,0.55)");
+                r.addColorStop(1, "rgba(140,205,235,0)");
+                g.fillStyle = r;
+                g.fillRect(0, 0, 48, 48);
+                const tex = new T.CanvasTexture(c);
 
-              // Prisma 3D de luz no topo do espaço
-              const prismGeo = new T.OctahedronGeometry(0.08, 0);
-              const prismWire = new T.LineSegments(
-                new T.EdgesGeometry(prismGeo),
-                new T.LineBasicMaterial({ color: 0xf3f0e8, transparent: true, opacity: 0.9 }),
-              );
-              const core = new T.Mesh(
-                new T.OctahedronGeometry(0.038, 0),
-                new T.MeshBasicMaterial({ color: 0xff9a3c, transparent: true, opacity: 0.88 }),
-              );
-              this.prisma = new T.Group();
-              this.prisma.add(prismWire, core);
-              this.prisma.position.set(0.38, PROPORCAO / 2 + 0.22, 0.42);
-              this.grupoAtmosfera.add(this.prisma);
-            },
-            update() {
-              const m = this.data.modo;
-              if (this.grupoBastidores) {
-                this.grupoBastidores.visible = m === "all" || m === "making";
-              }
-              if (this.grupoAtmosfera) {
-                this.grupoAtmosfera.visible = m === "all" || m === "atmos";
-              }
-            },
-            tick(tempo, dt) {
-              const d = Math.min(dt / 1000, 0.05);
-              pulseBoost = Math.max(0, pulseBoost - d * 1.6);
-              if (this.prisma) {
-                this.prisma.rotation.y += d * (0.9 + pulseBoost * 2.5);
-                this.prisma.rotation.x = Math.sin(tempo * 0.0012) * 0.25;
-                const sc = 1 + pulseBoost * 0.45;
-                this.prisma.scale.set(sc, sc, sc);
-              }
-            },
-          });
+                this.drops = Array.from({ length: 42 }, (_, i) => {
+                  const mat = new T.SpriteMaterial({
+                    map: tex,
+                    transparent: true,
+                    depthWrite: false,
+                    blending: T.AdditiveBlending,
+                  });
+                  const s = new T.Sprite(mat);
+                  this.el.object3D.add(s);
+                  return {
+                    s,
+                    x0: -0.15 + (Math.random() - 0.5) * 0.48,
+                    y0: 0.14 + Math.random() * 0.12,
+                    z0: 0.15 + (Math.random() - 0.5) * 0.34,
+                    vy: 0.14 + Math.random() * 0.18,
+                    life: 1.0 + Math.random() * 1.1,
+                    age: Math.random() * 1.5,
+                    size: 0.018 + Math.random() * 0.02,
+                    phase: i * 0.5,
+                  };
+                });
+              },
+              tick(_t, dt) {
+                const d = Math.min(dt / 1000, 0.05);
+                pulseBoost = Math.max(0, pulseBoost - d * 1.6);
+                for (const dr of this.drops) {
+                  dr.age += d * (1 + pulseBoost * 1.4);
+                  if (dr.age >= dr.life) dr.age = 0;
+                  const t = dr.age / dr.life;
+                  // Arco parabólico de salpicos a cair de volta para o tanque
+                  const y = dr.y0 + dr.vy * dr.age - 0.28 * dr.age * dr.age;
+                  const x = dr.x0 + Math.sin(dr.phase + dr.age * 3) * 0.03;
+                  dr.s.position.set(x, y, dr.z0);
+                  dr.s.scale.set(dr.size, dr.size, 1);
+                  dr.s.material.opacity = Math.sin(Math.PI * t) * 0.85;
+                }
+              },
+            });
+          }
         }
 
         ARApp.setupExperience({
@@ -341,20 +374,20 @@
           audioMode: "none",
           hasLayers: true,
           registerComponents,
-          searchingMessage: "À procura do ecrã — aponta o telemóvel à fotografia do portefólio.",
-          foundMessage: "Alvo no ecrã reconhecido! Explora o modelo 3D, o fogo e os bastidores.",
+          searchingMessage: "À procura do ecrã — aponta o telemóvel à fotografia de «Hábitos do Passado».",
+          foundMessage: "Alvo encontrado! Explora o lavadouro em 3D e alterna as camadas abaixo.",
           lostMessage: "Alvo perdido — volta a apontar a câmara do telemóvel ao ecrã.",
-          fallbackMessage: "Modo sem câmara (3D): arrasta para explorar a ruína, o fogo e os painéis.",
+          fallbackMessage: "Modo sem câmara (3D): arrasta para explorar o lavadouro comunitário e os painéis.",
           onInteract: () => {
             pulseBoost = 1;
           },
           onLayerChange: (scene, layer) => {
-            const el = scene.querySelector("[camadas-invisiveis]");
-            if (el) el.setAttribute("camadas-invisiveis", "modo", layer);
+            const el = scene.querySelector("[camadas-habitos]");
+            if (el) el.setAttribute("camadas-habitos", "modo", layer);
             const modelEl = scene.querySelector("#camada-modelo");
-            const fireEl = scene.querySelector("#camada-fogo");
+            const waterEl = scene.querySelector("#camada-agua");
             if (modelEl) modelEl.setAttribute("visible", layer === "all" || layer === "making");
-            if (fireEl) fireEl.setAttribute("visible", layer === "all" || layer === "atmos");
+            if (waterEl) waterEl.setAttribute("visible", layer === "all" || layer === "atmos");
           },
           buildCameraScene: () => `
             <a-scene
@@ -364,25 +397,25 @@
               renderer="colorManagement: true; physicallyCorrectLights: true"
               vr-mode-ui="enabled: false"
               device-orientation-permission-ui="enabled: false">
-              <a-assets>
-                <a-asset-item id="ruina-glb" src="${MODELO}"></a-asset-item>
+              <a-assets timeout="15000">
+                <a-asset-item id="lavadouro-glb" src="${MODELO}"></a-asset-item>
               </a-assets>
-              <a-light type="ambient" color="#d9e2ec" intensity="1.05"></a-light>
-              <a-light type="directional" position="1.2 2 2.2" color="#fff6eb" intensity="1.15"></a-light>
+              <a-light type="ambient" color="#e6eef5" intensity="1.1"></a-light>
+              <a-light type="directional" position="1.2 2.2 2.4" color="#fff9f0" intensity="1.2"></a-light>
               <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
               <a-entity id="alvo" mindar-image-target="targetIndex: 0">
                 <a-gltf-model
                   id="camada-modelo"
-                  src="#ruina-glb"
-                  position="0 -0.34 0.36"
-                  scale="0.94 0.94 0.94">
+                  src="#lavadouro-glb"
+                  position="0 -0.34 0.34"
+                  scale="0.88 0.88 0.88">
                 </a-gltf-model>
                 <a-entity
-                  id="camada-fogo"
-                  position="0 -0.34 0.36"
-                  fogo-3d="baseUrl: ../assets/textures/; scale: 0.94">
+                  id="camada-agua"
+                  position="0 -0.34 0.34"
+                  agua-gotas>
                 </a-entity>
-                <a-entity camadas-invisiveis="modo: all"></a-entity>
+                <a-entity camadas-habitos="modo: all"></a-entity>
               </a-entity>
             </a-scene>`,
           buildFallbackScene: () => `
@@ -392,29 +425,29 @@
               color-space="sRGB"
               renderer="colorManagement: true; physicallyCorrectLights: true"
               background="color: #17191B">
-              <a-assets>
-                <a-asset-item id="ruina-glb" src="${MODELO}"></a-asset-item>
+              <a-assets timeout="15000">
+                <a-asset-item id="lavadouro-glb" src="${MODELO}"></a-asset-item>
               </a-assets>
-              <a-light type="ambient" color="#d9e2ec" intensity="1.1"></a-light>
-              <a-light type="directional" position="1.5 2 2.5" color="#fff6eb" intensity="1.2"></a-light>
-              <a-entity position="0 0.08 1.38">
+              <a-light type="ambient" color="#e6eef5" intensity="1.15"></a-light>
+              <a-light type="directional" position="1.5 2.2 2.5" color="#fff9f0" intensity="1.25"></a-light>
+              <a-entity position="0 0.12 1.48">
                 <a-camera position="0 0 0" look-controls="touchEnabled: true"></a-camera>
               </a-entity>
               <a-entity
-                position="0 -0.1 0"
-                animation="property: rotation; from: 0 -14 0; to: 0 14 0; dur: 9000; dir: alternate; loop: true; easing: easeInOutSine">
+                position="0 -0.06 0"
+                animation="property: rotation; from: 0 -16 0; to: 0 16 0; dur: 9000; dir: alternate; loop: true; easing: easeInOutSine">
                 <a-gltf-model
                   id="camada-modelo"
-                  src="#ruina-glb"
+                  src="#lavadouro-glb"
                   position="0 -0.34 0"
-                  scale="1.05 1.05 1.05">
+                  scale="1.0 1.0 1.0">
                 </a-gltf-model>
                 <a-entity
-                  id="camada-fogo"
+                  id="camada-agua"
                   position="0 -0.34 0"
-                  fogo-3d="baseUrl: ../assets/textures/; scale: 1.05">
+                  agua-gotas>
                 </a-entity>
-                <a-entity camadas-invisiveis="modo: all"></a-entity>
+                <a-entity camadas-habitos="modo: all"></a-entity>
               </a-entity>
             </a-scene>`,
         });

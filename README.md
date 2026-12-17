@@ -2,7 +2,7 @@
 
 Site portefólio desenvolvido no âmbito da unidade curricular de **Produção Multimédia** (CTeSP Design Multimédia e Audiovisuais · Escola Superior de Tecnologia e Gestão · Universidade Politécnica de Portalegre · 2026/27).
 
-Integra **duas experiências de Realidade Aumentada com MindAR + A-Frame** ancoradas na mesma fotografia documental do projeto **«O Que Fica»** (Albergaria-a-Velha), mostrando que o mesmo trabalho vive no papel, no ecrã e na câmara.
+Integra **duas experiências de Realidade Aumentada com MindAR + A-Frame** ligadas aos projetos **«O Que Fica»** (Albergaria-a-Velha) e **«Hábitos do Passado»** (lavadouro comunitário), mostrando o trabalho no papel, no ecrã e na câmara.
 
 ---
 
@@ -49,15 +49,15 @@ portfolio/
 Ao ancorar a experiência num postal ou fotografia impressa que o visitante segura nas mãos diante da webcam, a fotografia deixa de ser um ficheiro fechado dentro do monitor e passa a ser um **objeto físico que traz o portefólio para fora do ecrã**. O visitante aproxima, inclina e orienta o papel em tempo real, vendo as chamas, o fumo e as brasas reagirem ao ângulo do postal e podendo soprar rajadas de vento com um clique — algo que um vídeo passivo nunca reproduz porque não existe relação tátil nem espacial com o impresso.
 
 ### Experiência B — O Telemóvel sobre o Ecrã (`ar-ecra/`)
-Na Experiência B, o objeto físico é o **próprio ecrã do computador** onde o portefólio funciona como montra limpa e silenciosa. Ao apontar o telemóvel para a fotografia no ecrã, o visitante revela **o que lá não cabe**: painéis editoriais de bastidores, profundidade espacial 3D em múltiplas camadas, partículas em suspensão e uma paisagem sonora imersiva. Em vez de poluir o design editorial do portefólio com texto e vídeo em cima da fotografia, o telemóvel atua como uma lente de leitura paralela.
+Na Experiência B, o objeto físico é o **próprio ecrã do computador** onde o portefólio exibe a fotografia documental de *«Hábitos do Passado»*. Ao apontar o telemóvel para a fotografia no ecrã, o visitante revela **o que ficou fora do enquadramento**: o lavadouro comunitário completo reconstruído em 3D (modelo Tripo da personagem integrado num tanque de pedra, água, balde e telheiro modelados no Blender), gotículas de água em 3D e painéis editoriais de bastidores, sem poluir o minimalismo da página.
 
 ---
 
 ## Decisões tomadas
 
 1. **Separação clara entre Experiência A e Experiência B**:
-   - **Experiência A (`ar-impresso/`)**: pensada para o computador com webcam e alvo impresso (inclui botão de impressão direta formatada por `@media print` e download de `.jpg` e `.mind`).
-   - **Experiência B (`ar-ecra/`)**: pensada para a câmara traseira do telemóvel apontada à fotografia do ecrã do portefólio (na página inicial `index.html`, no projeto `o-que-fica.html` ou na própria página `ar-ecra/`), com alternância interativa de camadas (*Todas as camadas*, *Bastidores e ficha*, *Atmosfera 3D*).
+   - **Experiência A (`ar-impresso/`)**: pensada para o computador com webcam e postal impresso de *O Que Fica* (inclui modelo 3D da ruína, fogo 3D em spritesheet 5×5, áudio atmosférico via Web Audio API, botão de impressão `@media print` e download de `.jpg` e `.mind`).
+   - **Experiência B (`ar-ecra/`)**: pensada para a câmara traseira do telemóvel apontada à fotografia de *Hábitos do Passado* no ecrã do portefólio, com o lavadouro completo em 3D (`habitos-do-passado.glb`, 4,00 MB), gotículas de água e alternância interativa de camadas (*Todas as camadas*, *Modelo 3D e Bastidores*, *Gotículas e Atmosfera*).
 2. **Alvo fotográfico único com alto contraste**:
    - A fotografia P&B de *O Que Fica* (`2200×1467 px` na web; compilada em `targets.mind` a `2953×1969 px`) apresenta textura rica, linhas arquitetónicas definidas e contraste elevado, garantindo deteção rápida e estável tanto em papel como em ecrã.
 3. **Ecrã de entrada, tratamento de erros e três estados obrigatórios**:
@@ -85,6 +85,7 @@ Na Experiência B, o objeto físico é o **próprio ecrã do computador** onde o
 | `css/style.css` + `css/responsive.css` | 16,3 KB |
 | `js/main.js` + `js/ar-common.js` | 21,9 KB |
 | `assets/models/ruina-o-que-fica.glb` (Tripo 3D → Blender GLB) | 1 982,2 KB (1,94 MB) |
+| `assets/models/habitos-do-passado.glb` (Tripo 3D + ambiente Blender GLB) | 4 095,1 KB (4,00 MB) |
 | `assets/textures/fogo-sprite-5x5.png` (Spritesheet 5×5) | 305,4 KB |
 | `assets/textures/fumo-sprite.png` (Spritesheet de fumo) | 905,8 KB |
 | `imagens/pg inicial.jpg` / `alvo-impresso.jpg` / `alvo-ecra.jpg` | 525,3 KB |

@@ -6,7 +6,7 @@
     <title>Experiência B — AR no Ecrã (Telemóvel) — Catarina Pereira Fotografia</title>
     <meta
       name="description"
-      content="Experiência B de Realidade Aumentada: aponta o telemóvel ao ecrã do portefólio («Hábitos do Passado») para revelar o lavadouro comunitário em 3D e os bastidores."
+      content="Experiência B de Realidade Aumentada: aponta o telemóvel ao ecrã do portefólio («Hábitos do Passado») para revelar o lavadouro comunitário em 3D, os bastidores e o som da lavagem manual."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,7 +48,7 @@
         <p class="lead reveal">
           Traz o telemóvel para dentro do portefólio: o ecrã do computador mostra a fotografia de
           «Hábitos do Passado» e a câmara do telemóvel revela o lavadouro comunitário completo em 3D,
-          com água, bastidores e profundidade espacial.
+          com água, som da lavagem tradicional, bastidores e profundidade espacial.
         </p>
 
         <!-- ECRÃ DE ENTRADA ANTES DE PEDIR A CÂMARA -->
@@ -184,15 +184,16 @@
               e o lençol via Tripo 3D (4,92M faces no FBX original). No Blender 5.2 reduziu-se a
               malha para 45 000 faces e modelou-se todo o ambiente do lavadouro comunitário (tanque
               com água ondulada, pedra de esfregar, balde, sabão, murete, pilares e telheiro em
-              madeira) exportado em <code>.glb</code> leve (4,17 MB), acompanhado por gotículas de
-              água em 3D e painéis de bastidores.
+              madeira) exportado em <code>.glb</code> leve (4,00 MB), acompanhado por gotículas de
+              água em 3D, painéis de bastidores e áudio real de lavagem manual na pedra.
             </p>
           </article>
           <article class="tech-card">
             <h3>Ficha técnica</h3>
             <ul class="tech-list">
               <li><strong>Motor AR:</strong> MindAR 1.2.5 (Image Tracking) + A-Frame 1.5.0</li>
-              <li><strong>Modelo 3D:</strong> <code>assets/models/habitos-do-passado.glb</code> (4,17 MB · Tripo + Blender)</li>
+              <li><strong>Modelo 3D:</strong> <code>assets/models/habitos-do-passado.glb</code> (4,00 MB · Tripo + Blender)</li>
+              <li><strong>Áudio:</strong> <code>assets/audio/traditional-hand-washing.mp3</code> (em ciclo quando detetado)</li>
               <li><strong>Câmara alvo:</strong> Câmara traseira do telemóvel</li>
               <li><strong>Alvo no ecrã:</strong> Fotografia 4 de «Hábitos do Passado» (2000×1334 px)</li>
               <li><strong>Ficheiro de alvo:</strong> <code>ar-ecra/alvo/targets.mind</code></li>
@@ -371,7 +372,8 @@
         ARApp.setupExperience({
           targetMind: ALVO,
           demoVideoUrl: "../media/demo-ar-ecra.mp4",
-          audioMode: "none",
+          audioMode: "file",
+          audioUrl: "../assets/audio/traditional-hand-washing.mp3",
           hasLayers: true,
           registerComponents,
           searchingMessage: "À procura do ecrã — aponta o telemóvel à fotografia de «Hábitos do Passado».",

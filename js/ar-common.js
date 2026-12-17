@@ -268,38 +268,75 @@ window.ARApp = (function () {
     });
   }
 
-  /* ---------- ÁUDIO SINTETIZADO (Web Audio API) ---------- */
-  function createAudioEngine(mode) {
+  /* ---------- ÁUDIO SINTETIZADO OU FICHEIRO MP3 (Web Audio API) ---------- */
+  function createAudioEngine(mode, audioUrl) {
     const state = {
       ctx: null,
       master: null,
       windGain: null,
       padGain: null,
+      fileSrc: null,
+      fallbackEl: null,
       timer: null,
       enabled: true,
       targetActive: false,
+      stopped: false,
     };
 
     function start() {
-      if (mode === "none") return;
+      if (!audioUrl && mode === "none") return;
+      state.stopped = false;
       if (state.ctx) {
         if (state.ctx.state === "suspended") state.ctx.resume().catch(() => {});
         return;
       }
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
+      if (!AudioCtx) {
+        if (audioUrl) {
+          const el = (state.fallbackEl = new Audio(audioUrl));
+          el.loop = true;
+          el.preload = "auto";
+        }
+        return;
+      }
 
       const ctx = (state.ctx = new AudioCtx());
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
+
+      const master = (state.master = ctx.createGain());
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+
+      if (audioUrl) {
+        fetch(audioUrl)
+          .then((r) => {
+            if (!r.ok) throw new Error("AUDIO_FETCH");
+            return r.arrayBuffer();
+          })
+          .then((buf) => ctx.decodeAudioData(buf))
+          .then((decoded) => {
+            if (state.stopped || !state.ctx || state.ctx !== ctx) return;
+            const src = (state.fileSrc = ctx.createBufferSource());
+            src.buffer = decoded;
+            src.loop = true;
+            src.connect(master);
+            src.start(0);
+            applyVolume();
+          })
+          .catch(() => {
+            if (state.stopped) return;
+            const el = (state.fallbackEl = new Audio(audioUrl));
+            el.loop = true;
+            el.preload = "auto";
+            applyVolume();
+          });
+        return;
+      }
 
       const bufferLen = ctx.sampleRate * 2;
       const noiseBuf = ctx.createBuffer(1, bufferLen, ctx.sampleRate);
       const data = noiseBuf.getChannelData(0);
       for (let i = 0; i < bufferLen; i++) data[i] = Math.random() * 2 - 1;
-
-      const master = (state.master = ctx.createGain());
-      master.gain.value = 0;
-      master.connect(ctx.destination);
 
       // Vento filtrado
       const windSrc = ctx.createBufferSource();
@@ -398,8 +435,16 @@ window.ARApp = (function () {
     }
 
     function applyVolume() {
+      const shouldPlay = state.enabled && state.targetActive;
+      if (state.fallbackEl) {
+        if (shouldPlay) {
+          state.fallbackEl.play().catch(() => {});
+        } else {
+          state.fallbackEl.pause();
+        }
+      }
       if (!state.ctx || !state.master) return;
-      const target = state.enabled && state.targetActive ? 1 : 0;
+      const target = shouldPlay ? 1 : 0;
       state.master.gain.setTargetAtTime(target, state.ctx.currentTime, 0.25);
     }
 
@@ -423,9 +468,23 @@ window.ARApp = (function () {
     }
 
     function stop() {
+      state.stopped = true;
       clearInterval(state.timer);
       state.timer = null;
       state.targetActive = false;
+      if (state.fileSrc) {
+        try {
+          state.fileSrc.stop();
+        } catch {
+          // ignora se já parou
+        }
+        state.fileSrc = null;
+      }
+      if (state.fallbackEl) {
+        state.fallbackEl.pause();
+        state.fallbackEl.src = "";
+        state.fallbackEl = null;
+      }
       if (state.ctx) {
         state.ctx.close().catch(() => {});
         state.ctx = null;
@@ -501,7 +560,7 @@ window.ARApp = (function () {
     const perfOut = $("ar-perf");
     const layerBar = $("ar-layers");
 
-    const audio = createAudioEngine(config.audioMode || "fire");
+    const audio = createAudioEngine(config.audioMode || "fire", config.audioUrl);
     let rafId = null;
     let currentScene = null;
     let activeGustCb = null;
@@ -641,12 +700,14 @@ window.ARApp = (function () {
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             throw new Error("SEMCAMARA");
           }
-          if (!(await fileExists(config.targetMind))) {
-            throw new Error("SEMALVO");
-          }
         }
 
+        // Inicia/desbloqueia o áudio ainda dentro do gesto do clique (iOS/Android)
         audio.start();
+
+        if (withCamera && !(await fileExists(config.targetMind))) {
+          throw new Error("SEMALVO");
+        }
         await ensureLibraries(config.registerComponents);
 
         if (entry) entry.hidden = true;
@@ -703,7 +764,7 @@ window.ARApp = (function () {
 
         if (layerBar && config.hasLayers) layerBar.hidden = false;
         if (resetBtn) resetBtn.hidden = false;
-        if (soundBtn && config.audioMode !== "none") soundBtn.hidden = false;
+        if (soundBtn && (config.audioUrl || config.audioMode !== "none")) soundBtn.hidden = false;
       } catch (err) {
         fail(err.message);
       }

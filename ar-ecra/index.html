@@ -376,8 +376,8 @@
           audioUrl: "../assets/audio/traditional-hand-washing.mp3",
           hasLayers: true,
           registerComponents,
-          searchingMessage: "À procura do ecrã — aponta o telemóvel à fotografia de «Hábitos do Passado».",
-          foundMessage: "Alvo encontrado! Explora o lavadouro em 3D e alterna as camadas abaixo.",
+          searchingMessage: "À procura do ecrã — aponta o telemóvel à fotografia de «Hábitos do Passado» (deixa espaço à direita para o 3D aparecer ao lado).",
+          foundMessage: "Alvo encontrado! Explora o lavadouro em 3D ao lado da fotografia e alterna as camadas abaixo.",
           lostMessage: "Alvo perdido — volta a apontar a câmara do telemóvel ao ecrã.",
           fallbackMessage: "Modo sem câmara (3D): arrasta para explorar o lavadouro comunitário e os painéis.",
           onInteract: () => {
@@ -406,18 +406,20 @@
               <a-light type="directional" position="1.2 2.2 2.4" color="#fff9f0" intensity="1.2"></a-light>
               <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
               <a-entity id="alvo" mindar-image-target="targetIndex: 0">
-                <a-gltf-model
-                  id="camada-modelo"
-                  src="#lavadouro-glb"
-                  position="0 -0.34 0.34"
-                  scale="0.88 0.88 0.88">
-                </a-gltf-model>
-                <a-entity
-                  id="camada-agua"
-                  position="0 -0.34 0.34"
-                  agua-gotas>
+                <a-entity id="palco-lateral" position="1.04 0 0.06" scale="0.78 0.78 0.78">
+                  <a-gltf-model
+                    id="camada-modelo"
+                    src="#lavadouro-glb"
+                    position="0 -0.34 0"
+                    scale="1 1 1">
+                  </a-gltf-model>
+                  <a-entity
+                    id="camada-agua"
+                    position="0 -0.34 0"
+                    agua-gotas>
+                  </a-entity>
+                  <a-entity camadas-habitos="modo: all"></a-entity>
                 </a-entity>
-                <a-entity camadas-habitos="modo: all"></a-entity>
               </a-entity>
             </a-scene>`,
           buildFallbackScene: () => `

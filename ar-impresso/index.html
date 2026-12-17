@@ -122,8 +122,9 @@
           <li>Abre esta página no computador (em HTTPS no GitHub Pages ou Live Server) e liga o som.</li>
           <li>Clica em <strong>«Iniciar experiência (Webcam)»</strong> e autoriza o acesso à câmara.</li>
           <li>
-            Segura o impresso em frente à webcam até o estado mudar para <strong>«Encontrado»</strong>
-            e o modelo 3D da ruína emergir sobre a fotografia.
+            Segura o impresso em frente à webcam (deixando espaço à direita no enquadramento) até o
+            estado mudar para <strong>«Encontrado»</strong> e o modelo 3D da ruína aparecer ao lado
+            da fotografia.
           </li>
           <li>Clica na área do vídeo para soprar uma rajada de vento nas chamas 3D e no áudio.</li>
         </ol>
@@ -252,7 +253,7 @@
                 new T.PlaneGeometry(0.76, 0.14),
                 new T.MeshBasicMaterial({ map: tex, transparent: true }),
               );
-              mesh.position.set(0, PROPORCAO / 2 + 0.24, 0.35);
+              mesh.position.set(0, PROPORCAO / 2 + 0.28, 0.12);
               this.el.object3D.add(mesh);
             },
           });
@@ -263,8 +264,8 @@
           demoVideoUrl: "../media/demo-ar-impresso.mp4",
           audioMode: "screen",
           registerComponents,
-          searchingMessage: "À procura do alvo — mostra o postal impresso à webcam.",
-          foundMessage: "Alvo encontrado! Modelo 3D e fogo ativos. Clica no ecrã para soprar o vento.",
+          searchingMessage: "À procura do alvo — mostra o postal impresso à webcam (mantém espaço à direita para o 3D aparecer ao lado).",
+          foundMessage: "Alvo encontrado! Ruína em 3D e fogo ativos ao lado do postal. Clica no ecrã para soprar o vento.",
           lostMessage: "Alvo perdido — volta a enquadrar o postal impresso na webcam.",
           fallbackMessage: "Modo sem câmara (3D): arrasta para explorar a ruína e clica para soprar o vento.",
           buildCameraScene: () => `
@@ -282,13 +283,15 @@
               <a-light type="directional" position="1.2 2 2.2" color="#fff6eb" intensity="1.15"></a-light>
               <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
               <a-entity id="alvo" mindar-image-target="targetIndex: 0">
-                <a-gltf-model
-                  src="#ruina-glb"
-                  position="0 -0.34 0.36"
-                  scale="0.96 0.96 0.96">
-                </a-gltf-model>
-                <a-entity position="0 -0.34 0.36" fogo-3d="baseUrl: ../assets/textures/; scale: 0.96"></a-entity>
-                <a-entity etiqueta-3d></a-entity>
+                <a-entity id="palco-lateral" position="1.04 0 0.06">
+                  <a-gltf-model
+                    src="#ruina-glb"
+                    position="0 -0.33 0"
+                    scale="0.84 0.84 0.84">
+                  </a-gltf-model>
+                  <a-entity position="0 -0.33 0" fogo-3d="baseUrl: ../assets/textures/; scale: 0.84"></a-entity>
+                  <a-entity etiqueta-3d></a-entity>
+                </a-entity>
               </a-entity>
             </a-scene>`,
           buildFallbackScene: () => `

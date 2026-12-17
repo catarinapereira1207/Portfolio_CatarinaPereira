@@ -777,8 +777,80 @@ window.ARApp = (function () {
       });
     }
 
-    if (startBtn) startBtn.addEventListener("click", () => start(true));
+    function openCameraPermissionPrompt() {
+      if (msg) delete msg.dataset.state;
+      if (location.protocol === "file:") {
+        fail("FILE_PROTOCOL");
+        return;
+      }
+      const isLocal =
+        location.hostname === "localhost" ||
+        location.hostname === "127.0.0.1";
+      if (!window.isSecureContext && !isLocal) {
+        fail("HTTPS");
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        fail("SEMCAMARA");
+        return;
+      }
+
+      const existing = document.getElementById("ar-perm-dialog");
+      if (existing) existing.remove();
+
+      const dialog = document.createElement("dialog");
+      dialog.id = "ar-perm-dialog";
+      dialog.className = "ar-perm-dialog";
+      dialog.setAttribute("aria-labelledby", "ar-perm-title");
+      dialog.innerHTML = `
+        <h3 id="ar-perm-title">Permitir acesso à câmara?</h3>
+        <p>
+          Para iniciar a experiência em realidade aumentada, esta página precisa de autorização
+          para usar a câmara agora. Nenhuma imagem é gravada ou enviada para fora do dispositivo.
+        </p>
+        <div class="ar-actions">
+          <button type="button" class="btn" id="ar-perm-allow">Permitir câmara</button>
+          <button type="button" class="btn ghost" id="ar-perm-deny">Não permitir</button>
+        </div>
+      `;
+      document.body.appendChild(dialog);
+
+      const closeDialog = () => {
+        if (typeof dialog.close === "function" && dialog.open) {
+          dialog.close();
+        }
+        dialog.remove();
+      };
+
+      const deny = () => {
+        closeDialog();
+        setStatus(
+          "loading",
+          "Em espera",
+          "Permissão da câmara não concedida. Toca em «Iniciar experiência» para pedir novamente ou usa «Ver sem câmara (3D)».",
+        );
+      };
+
+      dialog.querySelector("#ar-perm-allow").addEventListener("click", () => {
+        closeDialog();
+        start(true);
+      });
+      dialog.querySelector("#ar-perm-deny").addEventListener("click", deny);
+      dialog.addEventListener("cancel", (ev) => {
+        ev.preventDefault();
+        deny();
+      });
+
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+    }
+
+    if (startBtn) startBtn.addEventListener("click", openCameraPermissionPrompt);
     if (fallbackBtn) fallbackBtn.addEventListener("click", () => start(false));
+    window.addEventListener("pagehide", stop);
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         stop();

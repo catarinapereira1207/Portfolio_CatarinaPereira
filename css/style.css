@@ -429,6 +429,33 @@ textarea {
   margin-bottom: 0.6rem;
   font-size: 1.35rem;
 }
+.ar-perm-dialog {
+  margin: auto;
+  max-width: 460px;
+  width: calc(100% - 2rem);
+  padding: 1.75rem;
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid rgba(38, 55, 71, 0.25);
+  box-shadow: 0 22px 48px rgba(23, 25, 27, 0.28);
+}
+.ar-perm-dialog::backdrop {
+  background: rgba(23, 25, 27, 0.62);
+  backdrop-filter: blur(3px);
+}
+.ar-perm-dialog h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--navy);
+}
+.ar-perm-dialog p {
+  margin: 0 0 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--navy2);
+}
 .ar-status-row {
   display: flex;
   flex-wrap: wrap;

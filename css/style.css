@@ -238,6 +238,45 @@ nav a[aria-current] {
   aspect-ratio: auto;
   height: 100%;
   background: var(--grey);
+  cursor: default;
+}
+.scan-badge {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.95rem;
+  background: rgba(23, 25, 27, 0.84);
+  color: var(--beige);
+  border: 1px solid rgba(243, 240, 232, 0.55);
+  backdrop-filter: blur(4px);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.scan-badge svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scan-badge:hover {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--beige);
 }
 .intro {
   display: grid;
@@ -572,6 +611,10 @@ textarea {
   color: var(--navy);
   border-color: var(--beige);
   font-weight: 500;
+}
+.ar-grid .alvo {
+  margin: 0;
+  max-width: none;
 }
 .alvo {
   margin: 2rem 0;

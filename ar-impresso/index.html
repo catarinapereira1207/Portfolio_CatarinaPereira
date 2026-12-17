@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Experiência A — AR no Impresso (Webcam) — Catarina Pereira Fotografia</title>
+    <title>Experiência A — AR «O Que Fica» (Telemóvel / Webcam) — Catarina Pereira Fotografia</title>
     <meta
       name="description"
-      content="Experiência A de Realidade Aumentada: mostra o postal impresso de «O Que Fica» à webcam para ver o modelo 3D e o fogo ganharem vida sobre o papel."
+      content="Experiência A de Realidade Aumentada: aponta o telemóvel à fotografia de «O Que Fica» (ou mostra o postal impresso à webcam) para revelar a ruína em 3D ao lado, fogo, fumo e som."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,23 +44,24 @@
     <main id="main">
       <section class="wrap ar-page">
         <p><a class="link" href="../pages/ar.html">← Voltar às experiências de AR</a></p>
-        <h1 class="reveal">Experiência A — O Impresso à Webcam</h1>
+        <h1 class="reveal">Experiência A — O Impresso e o Ecrã («O Que Fica»)</h1>
         <p class="lead reveal">
-          Leva o portefólio para fora do ecrã: mostra o postal impresso de «O Que Fica» à webcam do
-          computador para fazer emergir o cenário reconstruído em 3D com chamas, fumo e som.
+          Leva o portefólio para além do enquadramento: aponta a câmara do telemóvel à fotografia de
+          «O Que Fica» no ecrã (ou mostra o postal impresso à webcam do computador) para fazer surgir
+          ao lado o cenário reconstruído em 3D com chamas, fumo e som.
         </p>
 
         <!-- ECRÃ DE ENTRADA ANTES DE PEDIR A CÂMARA -->
         <section id="ar-entry" class="ar-entry reveal" aria-labelledby="entry-title">
           <h2 id="entry-title">Pronta para começar?</h2>
           <p>
-            Esta página utiliza a <strong>câmara do computador (webcam)</strong> apenas no teu
-            navegador para reconhecer a fotografia impressa e projetar o modelo 3D da ruína com o
-            fogo animado e som sintetizado. Nenhuma imagem é gravada ou enviada para fora do teu
-            dispositivo.
+            Esta página utiliza a <strong>câmara traseira do telemóvel</strong> (para fazer scan à
+            fotografia no ecrã ou ao postal) ou a <strong>webcam do computador</strong> (com o postal
+            impresso). Tudo corre localmente no teu navegador e nenhuma imagem é gravada ou enviada
+            para fora do dispositivo.
           </p>
           <div class="ar-actions">
-            <button class="btn" id="ar-start" type="button">Iniciar experiência (Webcam)</button>
+            <button class="btn" id="ar-start" type="button">Iniciar experiência (Telemóvel / Webcam)</button>
             <button class="btn ghost" id="ar-fallback" type="button">Ver sem câmara (3D)</button>
           </div>
         </section>
@@ -69,7 +70,7 @@
         <div class="ar-status-row">
           <span id="ar-state-badge" class="ar-badge" data-state="loading">Em espera</span>
           <p id="ar-msg" role="status" class="msg">
-            Toca em «Iniciar experiência» e aponta o postal impresso à webcam.
+            Toca em «Iniciar experiência» e aponta a câmara ao postal impresso ou à fotografia no ecrã.
           </p>
         </div>
 
@@ -118,13 +119,17 @@
         <!-- INSTRUÇÕES DE USO -->
         <h2 class="reveal">Instruções de uso</h2>
         <ol class="steps reveal">
-          <li>Imprime o postal-alvo acima (ou descarrega-o para imprimir em papel mate).</li>
-          <li>Abre esta página no computador (em HTTPS no GitHub Pages ou Live Server) e liga o som.</li>
-          <li>Clica em <strong>«Iniciar experiência (Webcam)»</strong> e autoriza o acesso à câmara.</li>
           <li>
-            Segura o impresso em frente à webcam (deixando espaço à direita no enquadramento) até o
-            estado mudar para <strong>«Encontrado»</strong> e o modelo 3D da ruína aparecer ao lado
-            da fotografia.
+            Escolhe um alvo: imprime o postal-alvo acima <strong>ou</strong> abre a fotografia na
+            <a class="link" href="../index.html">Página Inicial</a> /
+            <a class="link" href="../pages/ar.html">Realidade Aumentada</a> no ecrã do computador.
+          </li>
+          <li>Abre esta página em HTTPS no GitHub Pages (no telemóvel ou no computador) e liga o som.</li>
+          <li>Clica em <strong>«Iniciar experiência (Telemóvel / Webcam)»</strong> e autoriza o acesso à câmara.</li>
+          <li>
+            Aponta a câmara para o postal impresso ou para a fotografia no ecrã (deixando espaço à
+            direita no enquadramento) até o estado mudar para <strong>«Encontrado»</strong> e o
+            modelo 3D da ruína aparecer ao lado da fotografia.
           </li>
           <li>Clica na área do vídeo para soprar uma rajada de vento nas chamas 3D e no áudio.</li>
         </ol>
@@ -175,7 +180,8 @@
               <li><strong>Motor AR:</strong> MindAR 1.2.5 (Image Tracking) + A-Frame 1.5.0</li>
               <li><strong>Modelo 3D:</strong> <code>assets/models/ruina-o-que-fica.glb</code> (Tripo 3D → Blender GLB)</li>
               <li><strong>Spritesheets:</strong> <code>fogo-sprite-5x5.png</code> (25 frames) + <code>fumo-sprite.png</code></li>
-              <li><strong>Câmara alvo:</strong> Webcam do computador</li>
+              <li><strong>Câmara alvo:</strong> Câmara traseira do telemóvel ou webcam do computador</li>
+              <li><strong>Alvo:</strong> Postal impresso ou fotografia principal no ecrã (2200×1467 px)</li>
               <li><strong>Ficheiro de alvo:</strong> <code>ar-impresso/alvo/targets.mind</code> (2953×1969)</li>
               <li><strong>Áudio:</strong> Web Audio API em tempo real (vento, combustão e estalidos)</li>
               <li><strong>Estados tratados:</strong> À procura · Encontrado · Perdido · Sem câmara</li>
@@ -264,7 +270,7 @@
           demoVideoUrl: "../media/demo-ar-impresso.mp4",
           audioMode: "screen",
           registerComponents,
-          searchingMessage: "À procura do alvo — mostra o postal impresso à webcam (mantém espaço à direita para o 3D aparecer ao lado).",
+          searchingMessage: "À procura do alvo — aponta a câmara (telemóvel ou webcam) ao postal impresso ou à foto no ecrã (mantém espaço à direita para o 3D).",
           foundMessage: "Alvo encontrado! Ruína em 3D e fogo ativos ao lado do postal. Clica no ecrã para soprar o vento.",
           lostMessage: "Alvo perdido — volta a enquadrar o postal impresso na webcam.",
           fallbackMessage: "Modo sem câmara (3D): arrasta para explorar a ruína e clica para soprar o vento.",

@@ -564,6 +564,166 @@ window.ARApp = (function () {
     let rafId = null;
     let currentScene = null;
     let activeGustCb = null;
+    let transformCtrl = null;
+
+    function createTransformController() {
+      const hud = stage ? stage.querySelector(".ar-hud") : null;
+      if (!stage || !hud) return null;
+
+      let bottom = hud.querySelector(".ar-hud-bottom");
+      if (!bottom) {
+        bottom = document.createElement("div");
+        bottom.className = "ar-hud-bottom";
+        const extraBottom = Array.from(hud.children).filter(
+          (el) => !el.classList.contains("ar-hud-top") && el.id !== "ar-reticle",
+        );
+        hud.appendChild(bottom);
+        extraBottom.forEach((el) => bottom.appendChild(el));
+      }
+
+      let bar = hud.querySelector("#ar-transform-bar");
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "ar-transform-bar";
+        bar.className = "ar-transform-bar";
+        bar.hidden = true;
+        bar.innerHTML = `
+          <button type="button" class="on" data-gesture="move">Mover</button>
+          <button type="button" data-gesture="rotate">Rodar</button>
+          <button type="button" data-zoom="out" aria-label="Diminuir modelo 3D">−</button>
+          <button type="button" data-zoom="in" aria-label="Aumentar modelo 3D">+</button>
+          <button type="button" data-gesture-reset>Repor</button>
+        `;
+        bottom.insertBefore(bar, bottom.firstChild);
+      }
+
+      const st = {
+        mode: "move",
+        dx: 0,
+        dy: 0,
+        rx: 0,
+        ry: 0,
+        scaleMul: 1,
+        base: null,
+        animCleared: false,
+      };
+
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      function getTarget() {
+        return currentScene ? currentScene.querySelector("[data-transform-target]") : null;
+      }
+
+      function readBase(el) {
+        if (st.base) return st.base;
+        const p = el.object3D.position;
+        const r = el.object3D.rotation;
+        const s = el.object3D.scale;
+        const radToDeg = 180 / Math.PI;
+        st.base = {
+          px: p.x,
+          py: p.y,
+          pz: p.z,
+          rx: r.x * radToDeg,
+          ry: r.y * radToDeg,
+          rz: r.z * radToDeg,
+          sx: s.x || 1,
+          sy: s.y || 1,
+          sz: s.z || 1,
+        };
+        return st.base;
+      }
+
+      function apply() {
+        const el = getTarget();
+        if (!el || !el.object3D) return;
+        const hadAnim = !st.animCleared && el.hasAttribute("animation");
+        if (hadAnim) {
+          el.removeAttribute("animation");
+          st.animCleared = true;
+        }
+        const b = readBase(el);
+        if (hadAnim) {
+          b.rx = 0;
+          b.ry = 0;
+          b.rz = 0;
+        }
+        const degToRad = Math.PI / 180;
+        el.object3D.position.set(b.px + st.dx, b.py + st.dy, b.pz);
+        el.object3D.rotation.set(
+          (b.rx + st.rx) * degToRad,
+          (b.ry + st.ry) * degToRad,
+          b.rz * degToRad,
+        );
+        el.object3D.scale.set(
+          b.sx * st.scaleMul,
+          b.sy * st.scaleMul,
+          b.sz * st.scaleMul,
+        );
+      }
+
+      function reset() {
+        st.dx = 0;
+        st.dy = 0;
+        st.rx = 0;
+        st.ry = 0;
+        st.scaleMul = 1;
+        apply();
+      }
+
+      function zoomBy(factor) {
+        st.scaleMul = clamp(st.scaleMul * factor, 0.35, 2.8);
+        apply();
+      }
+
+      function moveBy(pxDx, pxDy) {
+        const span = Math.max(stage.clientWidth || 360, 320);
+        const factor = 2.2 / span;
+        st.dx = clamp(st.dx + pxDx * factor, -2.5, 2.5);
+        st.dy = clamp(st.dy - pxDy * factor, -2.0, 2.0);
+        apply();
+      }
+
+      function rotateBy(pxDx, pxDy) {
+        st.ry = (st.ry + pxDx * 0.45) % 360;
+        st.rx = clamp(st.rx + pxDy * 0.35, -65, 65);
+        apply();
+      }
+
+      bar.querySelectorAll("[data-gesture]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          st.mode = btn.dataset.gesture;
+          bar.querySelectorAll("[data-gesture]").forEach((b) => b.classList.toggle("on", b === btn));
+        });
+      });
+      bar.querySelector('[data-zoom="in"]').addEventListener("click", () => zoomBy(1.15));
+      bar.querySelector('[data-zoom="out"]').addEventListener("click", () => zoomBy(1 / 1.15));
+      bar.querySelector("[data-gesture-reset]").addEventListener("click", reset);
+
+      return {
+        show: () => {
+          st.base = null;
+          st.dx = 0;
+          st.dy = 0;
+          st.rx = 0;
+          st.ry = 0;
+          st.scaleMul = 1;
+          st.animCleared = false;
+          bar.hidden = false;
+        },
+        hide: () => {
+          bar.hidden = true;
+          st.base = null;
+        },
+        getMode: () => st.mode,
+        moveBy,
+        rotateBy,
+        zoomBy,
+        reset,
+      };
+    }
+
+    transformCtrl = createTransformController();
 
     function setStatus(state, badgeLabel, text) {
       if (stage) stage.dataset.state = state;
@@ -638,6 +798,7 @@ window.ARApp = (function () {
       }
       if (entry) entry.hidden = false;
       if (layerBar) layerBar.hidden = true;
+      if (transformCtrl) transformCtrl.hide();
       audio.stop();
       if (startBtn) startBtn.disabled = false;
       if (fallbackBtn) fallbackBtn.disabled = false;
@@ -763,6 +924,7 @@ window.ARApp = (function () {
         }
 
         if (layerBar && config.hasLayers) layerBar.hidden = false;
+        if (transformCtrl) transformCtrl.show();
         if (resetBtn) resetBtn.hidden = false;
         if (soundBtn && (config.audioUrl || config.audioMode !== "none")) soundBtn.hidden = false;
       } catch (err) {
@@ -771,9 +933,131 @@ window.ARApp = (function () {
     }
 
     if (stage) {
+      let draggingMouse = false;
+      let lastMouseX = 0;
+      let lastMouseY = 0;
+      let mouseMoved = 0;
+
+      let touchMode = "none";
+      let lastTouchX = 0;
+      let lastTouchY = 0;
+      let touchMoved = 0;
+      let touchStartTime = 0;
+      let lastPinchDist = 0;
+      let lastMidX = 0;
+      let lastMidY = 0;
+
+      const isHudControl = (target) => Boolean(target.closest("button, a, input"));
+
       stage.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("button")) return;
-        if (activeGustCb) activeGustCb();
+        if (e.pointerType === "touch" || isHudControl(e.target)) return;
+        draggingMouse = true;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        mouseMoved = 0;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!draggingMouse || e.pointerType === "touch") return;
+        const dx = e.clientX - lastMouseX;
+        const dy = e.clientY - lastMouseY;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        mouseMoved += Math.hypot(dx, dy);
+        if (transformCtrl) {
+          if (transformCtrl.getMode() === "rotate") transformCtrl.rotateBy(dx, dy);
+          else transformCtrl.moveBy(dx, dy);
+        }
+      });
+      window.addEventListener("pointerup", (e) => {
+        if (!draggingMouse || e.pointerType === "touch") return;
+        draggingMouse = false;
+        if (mouseMoved < 6 && !isHudControl(e.target) && activeGustCb) {
+          activeGustCb();
+        }
+      });
+
+      stage.addEventListener(
+        "wheel",
+        (e) => {
+          if (!currentScene || !transformCtrl) return;
+          e.preventDefault();
+          transformCtrl.zoomBy(e.deltaY < 0 ? 1.08 : 1 / 1.08);
+        },
+        { passive: false },
+      );
+
+      stage.addEventListener(
+        "touchstart",
+        (e) => {
+          if (isHudControl(e.target)) return;
+          if (e.touches.length === 1) {
+            touchMode = "one";
+            lastTouchX = e.touches[0].clientX;
+            lastTouchY = e.touches[0].clientY;
+            touchMoved = 0;
+            touchStartTime = performance.now();
+          } else if (e.touches.length >= 2) {
+            touchMode = "two";
+            const t0 = e.touches[0];
+            const t1 = e.touches[1];
+            lastPinchDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+            lastMidX = (t0.clientX + t1.clientX) / 2;
+            lastMidY = (t0.clientY + t1.clientY) / 2;
+            touchMoved = 999;
+          }
+        },
+        { passive: true },
+      );
+
+      stage.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!currentScene || !transformCtrl || touchMode === "none") return;
+          e.preventDefault();
+          if (e.touches.length === 1 && touchMode === "one") {
+            const dx = e.touches[0].clientX - lastTouchX;
+            const dy = e.touches[0].clientY - lastTouchY;
+            lastTouchX = e.touches[0].clientX;
+            lastTouchY = e.touches[0].clientY;
+            touchMoved += Math.hypot(dx, dy);
+            if (transformCtrl.getMode() === "rotate") transformCtrl.rotateBy(dx, dy);
+            else transformCtrl.moveBy(dx, dy);
+          } else if (e.touches.length >= 2) {
+            touchMode = "two";
+            const t0 = e.touches[0];
+            const t1 = e.touches[1];
+            const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+            const midX = (t0.clientX + t1.clientX) / 2;
+            const midY = (t0.clientY + t1.clientY) / 2;
+            if (lastPinchDist > 10 && dist > 10) {
+              transformCtrl.zoomBy(dist / lastPinchDist);
+            }
+            transformCtrl.moveBy(midX - lastMidX, midY - lastMidY);
+            lastPinchDist = dist;
+            lastMidX = midX;
+            lastMidY = midY;
+          }
+        },
+        { passive: false },
+      );
+
+      stage.addEventListener("touchend", (e) => {
+        if (e.touches.length === 0) {
+          if (
+            touchMode === "one" &&
+            touchMoved < 8 &&
+            performance.now() - touchStartTime < 350 &&
+            !isHudControl(e.target) &&
+            activeGustCb
+          ) {
+            activeGustCb();
+          }
+          touchMode = "none";
+        } else if (e.touches.length === 1) {
+          touchMode = "one";
+          lastTouchX = e.touches[0].clientX;
+          lastTouchY = e.touches[0].clientY;
+        }
       });
     }
 

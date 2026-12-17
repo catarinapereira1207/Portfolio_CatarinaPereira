@@ -252,7 +252,7 @@
     </footer>
 
     <script src="../js/main.js"></script>
-    <script src="../js/ar-common.js?v=20261217d"></script>
+    <script src="../js/ar-common.js?v=20261217e"></script>
     <script>
       (function () {
         const ALVO = "./alvo/targets.mind";
@@ -406,7 +406,7 @@
               <a-light type="directional" position="1.2 2.2 2.4" color="#fff9f0" intensity="1.2"></a-light>
               <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
               <a-entity id="alvo" mindar-image-target="targetIndex: 0">
-                <a-entity id="palco-lateral" position="1.04 0 0.06" scale="0.78 0.78 0.78">
+                <a-entity id="palco-lateral" data-transform-target position="1.04 0 0.06" scale="0.78 0.78 0.78">
                   <a-gltf-model
                     id="camada-modelo"
                     src="#lavadouro-glb"
@@ -435,9 +435,10 @@
               <a-light type="ambient" color="#e6eef5" intensity="1.15"></a-light>
               <a-light type="directional" position="1.5 2.2 2.5" color="#fff9f0" intensity="1.25"></a-light>
               <a-entity position="0 0.12 1.48">
-                <a-camera position="0 0 0" look-controls="touchEnabled: true"></a-camera>
+                <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
               </a-entity>
               <a-entity
+                data-transform-target
                 position="0 -0.06 0"
                 animation="property: rotation; from: 0 -16 0; to: 0 16 0; dur: 9000; dir: alternate; loop: true; easing: easeInOutSine">
                 <a-gltf-model
